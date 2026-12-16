@@ -3,7 +3,7 @@
   "http": {
     "timeoutMs": 15000,
     "minDelayMs": 1500,
-    "maxBytes": 2000000,
+    "maxBytes": 8000000,
     "retries": 2
   },
   "expireAfterMissedRuns": 3,

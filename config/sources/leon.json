@@ -1,6 +1,21 @@
 {
   "sources": [
     {
+      "id": "ecyl-opendata",
+      "name": "ECyL · Ofertas de empleo (datos abiertos Junta de Castilla y León)",
+      "type": "ecyl-opendata",
+      "enabled": true,
+      "priority": 5,
+      "company": "Oferta pública ECyL",
+      "defaultLocation": "León",
+      "url": "https://datosabiertos.jcyl.es/web/jcyl/risp/es/empleo/ofertas-empleo/1284354353012.json",
+      "options": {
+        "provinces": [
+          "León"
+        ]
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",
@@ -10,7 +25,9 @@
       "defaultLocation": "León",
       "url": "https://example.com/empleo",
       "options": {
-        "followLinks": { "pattern": "/empleo/[a-z0-9-]+" },
+        "followLinks": {
+          "pattern": "/empleo/[a-z0-9-]+"
+        },
         "maxDetailPages": 40
       }
     }

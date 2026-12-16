@@ -1,7 +1,8 @@
 import jsonld from './jsonld/index.js';
+import ecylOpendata from './ecyl-opendata/index.js';
 
 // Para añadir un tipo de fuente: crear su carpeta en src/connectors/ y registrarlo aquí.
-const CONNECTORS = [jsonld];
+const CONNECTORS = [jsonld, ecylOpendata];
 
 const byType = new Map(CONNECTORS.map((connector) => [connector.type, connector]));
 

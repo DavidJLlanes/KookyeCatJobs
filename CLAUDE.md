@@ -57,6 +57,11 @@ test/          tests + fixtures
   - `scripts/probe-candidates.sh`: sondea las URLs de ese documento con `npm run check`; para ejecutar en el VPS.
   - Hallazgos: INCIBE (`/empleo`) no publica fichas ni JSON-LD, solo bases en PDF y convocatorias cerradas → sin conector viable por ahora. INSUD PHARMA (Chemo, León Farma, Farmalan, mAbxience) es el mayor empleador con ofertas, pero solo se ha visto en agregadores. ILDEFE, FGULEM, ECyL y CEMFE son agencias/portales públicos por sondear.
 
+- **2026-12-16 · Primera fuente real: ECyL (datos abiertos)** — Resultado de `probe-candidates.sh` en el VPS: ninguna web dio JSON-LD (cemfe.org 404; ILDEFE, INCIBE y el buscador de ECyL sin JSON-LD ni ATS). La Junta publica las ofertas como JSON abierto (CC BY 4.0, diario).
+  - Conector nuevo `src/connectors/ecyl-opendata/` (`index.js` + `map-offer.js`), registrado; filtra por `options.provinces` (["León"]); el dataset no trae empresa → `source.company` = "Oferta pública ECyL".
+  - Fuente `ecyl-opendata` activada en `config/sources/leon.json`. `http.maxBytes` sube de 2 MB a 8 MB (el JSON regional pesa ~1,6 MB y crece).
+  - 59 tests en verde (5 nuevos, fixture `test/fixtures/json/ecyl-ofertas.json`). **Estructura del JSON vista solo por una muestra de 1500 bytes**: falta la primera ejecución real en el VPS para confirmarlo.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -68,8 +73,10 @@ test/          tests + fixtures
 ## Siguiente paso (propuesto)
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
-2. Fase 1: en el VPS, ejecutar `./scripts/probe-candidates.sh` (candidatas en `docs/candidatas-leon.md`), dar de alta las que den "Listo: jsonld" y buscar la web de carreras de INSUD PHARMA, Valcarce, Luengo y HP.
-3. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
+2. Primera ejecución real en el VPS: `git pull && npm run run && npm run build && npm run status`; revisar cuántas ofertas de ECyL caen en León/anillos y si el JSON tiene alguna rareza.
+3. Fase 1: buscar la web de carreras de INSUD PHARMA, Valcarce, Luengo y HP; revisar ILDEFE (portada sin enlaces útiles, ¿JavaScript?) y la URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
+4. Revisar `docs/ADDING-A-SOURCE.md`: documentar el conector `ecyl-opendata`.
+5. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
 
