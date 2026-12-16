@@ -1,0 +1,41 @@
+# Fuentes candidatas para León
+
+Estado a 2026-12-16. **Nada de esto está verificado con `npm run check`**: el sandbox de Claude no tiene salida a internet abierta. Las URLs salen de búsquedas web y de una lectura directa (INCIBE). Ejecuta `scripts/probe-candidates.sh` desde el VPS y da de alta solo las que den `Listo: jsonld`.
+
+Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultados de búsqueda), `sin URL` (hay que buscarla).
+
+## Organismos y agencias de colocación
+
+| Fuente | URL | Estado | Anillo | Conector esperado |
+|---|---|---|---|---|
+| ILDEFE (Ayuntamiento de León) | https://www.ildefe.es/ | vista | 0 | por descubrir; sus ofertas también salen en InfoJobs/Jooble |
+| FGULEM (Universidad de León) | sin URL (empleo@fgulem.es) | sin URL | 0 | por descubrir |
+| ECyL (Junta de Castilla y León) | https://empleo.jcyl.es/web/es/empleo-castilla-leon.html | vista | toda la provincia | probablemente específico (buscador propio) |
+| ECyL, oficina virtual | https://empleocastillayleon.jcyl.es/ | vista | toda la provincia | probablemente específico |
+| CEMFE (San Andrés del Rabanedo) | http://www.cemfe.org | vista | 1 | por descubrir |
+| INCIBE | https://www.incibe.es/empleo | leída | 0 | **ninguno viable**: sin fichas ni JSON-LD, solo bases en PDF y convocatorias cerradas |
+
+Notas de INCIBE: la página no lista ofertas activas; enlaza a `https://www.incibe.es/incibe/empleo/convocatorias-cerradas` y a un PDF de bases generales de 2026. Revisar cuando haya una convocatoria abierta.
+
+## Empresas
+
+| Empresa | Sector | Anillo | Estado |
+|---|---|---|---|
+| INSUD PHARMA: Chemo, León Farma, Farmalan, mAbxience | farmacéutico | 0 y 1 (Armunia, Villaquilambre) | sin URL propia; sus ofertas solo se han visto en agregadores. Buscar su web de carreras |
+| Grupo Valcarce | distribución de combustible | por confirmar | sin URL |
+| Agroalimentación Mendoza Pérez, Luengo | agroalimentación | por confirmar | sin URL |
+| HP (centro de servicios) | tecnología | 0 | sin URL |
+
+## Portales (no scrapear)
+
+- **Indeed, LinkedIn**: prohibido por la regla del proyecto.
+- **InfoJobs, Adzuna, Jooble**: usar solo APIs oficiales (ver "Plan futuro" en CLAUDE.md).
+
+## Cómo verificar
+
+```bash
+./scripts/probe-candidates.sh            # sondea todas las URLs con estado "vista"
+npm run check -- https://empresa.es/empleo   # una sola
+```
+
+Si el veredicto es `Listo: jsonld`, se añade a `config/sources/leon.json` (ver `docs/ADDING-A-SOURCE.md`). Si detecta un ATS (Personio, Workable, Teamtailor…), se anota aquí y se pospone al conector de ese ATS.

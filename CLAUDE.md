@@ -52,6 +52,11 @@ test/          tests + fixtures
   - Config de León: 18 municipios en 3 anillos (propuesta, ajustable). **Sin fuentes reales todavía** (solo un ejemplo desactivado).
   - Pendiente de hacer por David en el VPS: clonar en `/opt/kookyecatjobs`, crear `/var/www/djl.com.es/jobs`, `npm ci --omit=dev`, `./scripts/publish.sh`, instalar el cron (pasos en `docs/DEPLOY.md`).
 
+- **2026-12-16 · Investigación de fuentes (León)** — Búsqueda de empresas y organismos con página de empleo.
+  - `docs/candidatas-leon.md`: lista de candidatas con estado (leída / vista / sin URL). **Nada verificado con `check`** (el sandbox no tiene internet abierto).
+  - `scripts/probe-candidates.sh`: sondea las URLs de ese documento con `npm run check`; para ejecutar en el VPS.
+  - Hallazgos: INCIBE (`/empleo`) no publica fichas ni JSON-LD, solo bases en PDF y convocatorias cerradas → sin conector viable por ahora. INSUD PHARMA (Chemo, León Farma, Farmalan, mAbxience) es el mayor empleador con ofertas, pero solo se ha visto en agregadores. ILDEFE, FGULEM, ECyL y CEMFE son agencias/portales públicos por sondear.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -63,7 +68,7 @@ test/          tests + fixtures
 ## Siguiente paso (propuesto)
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
-2. Fase 1: elegir 10–20 empresas de León, ejecutar `npm run check` desde el VPS sobre sus páginas de empleo (el sandbox de Claude no tiene salida a internet abierta) y dar de alta las que den "Listo: jsonld".
+2. Fase 1: en el VPS, ejecutar `./scripts/probe-candidates.sh` (candidatas en `docs/candidatas-leon.md`), dar de alta las que den "Listo: jsonld" y buscar la web de carreras de INSUD PHARMA, Valcarce, Luengo y HP.
 3. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
