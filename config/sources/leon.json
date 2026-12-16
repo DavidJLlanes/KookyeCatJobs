@@ -31,6 +31,20 @@
       }
     },
     {
+      "id": "jcyl-convocatorias",
+      "name": "Junta de Castilla y León · Convocatorias y bolsas de empleo público (datos abiertos)",
+      "type": "jcyl-convocatorias",
+      "enabled": true,
+      "priority": 6,
+      "company": "Junta de Castilla y León (empleo público)",
+      "url": "https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/convocatoriaspublicas/1284165772128.json",
+      "options": {
+        "provinces": [
+          "León"
+        ]
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",

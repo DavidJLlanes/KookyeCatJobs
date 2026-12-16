@@ -58,6 +58,7 @@ Si `status` marca `empty`, la web ha cambiado o dejó de tener ofertas: la fuent
 | `jsonld` | Webs con datos estructurados `JobPosting` | `pages`, `followLinks`, `maxDetailPages` |
 | `ecyl-opendata` | Ofertas del ECyL (datos abiertos de la Junta de Castilla y León) | `provinces` |
 | `wordpress` | Ofertas publicadas como entradas de WordPress (API REST: `/wp-json/wp/v2/posts`) | `categories`, `titleStrip`, `perPage` |
+| `jcyl-convocatorias` | Convocatorias y bolsas de empleo público de la Junta (datos abiertos JSON) | `provinces` (obligatorio) |
 
 Con `wordpress` solo se usan título, enlace y fecha (el contenido suele ser código del maquetador). La ubicación y la empresa salen de `defaultLocation` y `company`. Para encontrar la categoría: `curl -s https://web.es/wp-json/wp/v2/categories?_fields=id,slug,name,count`.
 
@@ -66,3 +67,5 @@ Con `wordpress` solo se usan título, enlace y fecha (el contenido suele ser có
 ## Nuevo tipo de conector
 
 Ver "Puntos de extensión" en [ARCHITECTURE.md](ARCHITECTURE.md). Añade siempre test con HTML/JSON de ejemplo en `test/fixtures/`.
+
+`jcyl-convocatorias` solo cubre a la Junta (no ayuntamientos, diputaciones ni universidades), conserva las que siguen abiertas hoy (`fecha_de_finalizacion` ≥ hoy; sin fecha se descartan) y usa como ubicación la provincia buscada, porque en ese dataset `municipio` es la lista de provincias.

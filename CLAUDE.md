@@ -73,6 +73,11 @@ test/          tests + fixtures
 
 - **2026-12-16 · Decisión: sin APIs de agregadores** — Adzuna es de pago (descartada por David) y Jooble/InfoJobs llevan clave y cupos; David prefiere no depender de APIs. Fuentes = webs propias de empresas y organismos públicos. Búsqueda de webs de empleo de Valcarce, Luengo, mAbxience, HP: **solo salen agregadores** (Jooble, Jobijoba, Jobtoday, InfoJobs); Luengo publica en un portal externo, no en su web. Sin URL de carreras propia verificada.
 
+- **2026-12-16 · Convocatorias de empleo público de la Junta** — Dataset de datos abiertos `convocatoriaspublicas/1284165772128.json` (346 registros, 3,5 MB): 247 convocatorias + 99 bolsas, **solo organismos de la Junta** (nada de Ayuntamiento de León, Diputación ni ULE). Arrastra histórico desde 2011: el 2026-12-16 solo 32 abiertas (25 de Valladolid, 3 de León).
+  - Conector `src/connectors/jcyl-convocatorias/` (`index.js` + `map-offer.js`), registrado y activado (prioridad 6). Filtra por `options.provinces` (obligatorio) y por plazo vigente (`fecha_de_finalizacion` ≥ hoy; sin fecha → descartada). En este dataset `municipio` es una **lista de provincias** ("Burgos, León, Salamanca, Valladolid") o null: se compara por elemento, también contra `organismo_gestor` ("Delegación Territorial de León"), y la ubicación que se pasa es la provincia buscada.
+  - `run-source` pasa ahora `clock` al conector (para probar el filtro de fechas). 73 tests en verde (6 nuevos, fixture `test/fixtures/json/jcyl-convocatorias.json`).
+  - Pendiente de confirmar en el VPS: la primera ejecución real (esperadas ~3 ofertas) y qué hacer con las bolsas sin `fecha_de_finalizacion`.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -85,7 +90,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. Primera ejecución real en el VPS: `git pull && npm run run && npm run build && npm run status`; revisar cuántas ofertas de ECyL caen en León/anillos y si el JSON tiene alguna rareza.
-3. Siguiente fuente: organismos públicos con oferta real (Ayuntamiento de León, Diputación/BOP, Universidad de León, ayuntamientos del alfoz) y las webs de empresa que David conozca. URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: Ayuntamiento de León, Diputación/BOP, Universidad de León y ayuntamientos del alfoz (no están en el dataset de la Junta; hay que sondear sus webs) y las webs de empresa que David conozca. URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)

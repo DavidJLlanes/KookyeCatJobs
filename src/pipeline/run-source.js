@@ -24,7 +24,7 @@ export async function runSource({ source, city, deps }) {
   const summary = { sourceId: source.id, status: 'ok', found: 0, inserted: 0, updated: 0, expired: 0, skipped: 0 };
 
   try {
-    const raws = await getConnector(source.type).collect(source, { http, log });
+    const raws = await getConnector(source.type).collect(source, { http, log, clock });
     summary.found = raws.length;
 
     // Una fuente que de pronto no devuelve nada suele estar rota: no caducamos nada.
