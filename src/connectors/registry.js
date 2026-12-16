@@ -1,0 +1,16 @@
+import jsonld from './jsonld/index.js';
+
+// Para añadir un tipo de fuente: crear su carpeta en src/connectors/ y registrarlo aquí.
+const CONNECTORS = [jsonld];
+
+const byType = new Map(CONNECTORS.map((connector) => [connector.type, connector]));
+
+export function getConnector(type) {
+  const connector = byType.get(type);
+  if (!connector) {
+    throw new Error(`Tipo de fuente desconocido "${type}". Disponibles: ${[...byType.keys()].join(', ')}`);
+  }
+  return connector;
+}
+
+export const connectorTypes = () => [...byType.keys()];

@@ -1,0 +1,23 @@
+.results { list-style: none; margin: 0; padding: 0; display: grid; gap: var(--space-4); }
+
+.job-card {
+  display: grid;
+  gap: var(--space-2);
+  padding: var(--space-4);
+  background: var(--kc-panel);
+  border: 1px solid var(--kc-line);
+  border-radius: var(--radius);
+  transition: box-shadow 0.12s, transform 0.12s;
+}
+.job-card:hover { box-shadow: var(--voxel); transform: translate(-2px, -2px); border-color: var(--kc-blue); }
+
+.job-card__heading { font-size: 1.15rem; }
+.job-card__title { color: var(--kc-text); text-decoration: none; }
+.job-card__title:hover { color: var(--kc-cyan); }
+.job-card__company { color: var(--kc-cyan); font-weight: 600; }
+
+.job-card__meta { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: var(--space-2); }
+.chip { font: 0.75rem var(--font-mono); color: var(--kc-muted); border: 1px solid var(--kc-line); border-radius: 999px; padding: 0.1rem 0.6rem; }
+
+.job-card__excerpt { color: var(--kc-muted); font-size: 0.95rem; }
+.job-card__source { font: 0.75rem var(--font-mono); color: var(--kc-muted); }

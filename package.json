@@ -1,0 +1,22 @@
+{
+  "name": "kookyecatjobs",
+  "version": "0.1.0",
+  "description": "Agregador de ofertas de empleo: portales y webs de empresas locales. Hoy: León.",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "jobs": "node src/cli/index.js",
+    "run": "node src/cli/index.js run",
+    "build": "node src/cli/index.js build",
+    "status": "node src/cli/index.js status",
+    "check": "node src/cli/index.js check",
+    "serve": "node scripts/serve.js",
+    "test": "node --test \"test/**/*.test.js\""
+  },
+  "dependencies": {
+    "better-sqlite3": "^13.2.0"
+  }
+}

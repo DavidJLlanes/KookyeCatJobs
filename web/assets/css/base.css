@@ -1,0 +1,40 @@
+*,
+*::before,
+*::after { box-sizing: border-box; }
+
+html { -webkit-text-size-adjust: 100%; }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background: var(--kc-black);
+  color: var(--kc-text);
+  font: 1rem/1.55 var(--font-body);
+}
+
+h1, h2, h3 { font-family: var(--font-display); font-weight: 800; line-height: 1.15; margin: 0; }
+p { margin: 0; }
+a { color: var(--kc-cyan); }
+a:hover { color: var(--kc-text); }
+code { font-family: var(--font-mono); font-size: 0.9em; color: var(--kc-cyan); }
+
+:focus-visible { outline: 2px solid var(--kc-cyan); outline-offset: 2px; }
+
+.btn {
+  font: 700 0.95rem var(--font-mono);
+  color: var(--kc-text);
+  background: var(--kc-blue);
+  border: 0;
+  border-radius: var(--radius);
+  padding: var(--space-3) var(--space-6);
+  cursor: pointer;
+  box-shadow: 4px 4px 0 var(--kc-line);
+}
+.btn:hover { background: #4a80ff; }
+.btn[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  * { animation: none !important; transition: none !important; }
+}

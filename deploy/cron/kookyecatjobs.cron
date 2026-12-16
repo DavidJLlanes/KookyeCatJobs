@@ -1,0 +1,4 @@
+# Cada 3 horas (minuto 17): recoger ofertas y publicar.
+# Instalar con `crontab -e` como el usuario que será dueño de /var/www/djl.com.es/jobs.
+# Ajusta la ruta de APP_DIR a donde hayas clonado el repo (fuera del webroot).
+17 */3 * * * cd /opt/kookyecatjobs && ./scripts/refresh.sh >> var/log/refresh.log 2>&1

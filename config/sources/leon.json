@@ -1,0 +1,18 @@
+{
+  "sources": [
+    {
+      "id": "ejemplo-empresa",
+      "name": "Empresa de ejemplo (desactivada)",
+      "type": "jsonld",
+      "enabled": false,
+      "priority": 1,
+      "company": "Empresa de ejemplo S.L.",
+      "defaultLocation": "León",
+      "url": "https://example.com/empleo",
+      "options": {
+        "followLinks": { "pattern": "/empleo/[a-z0-9-]+" },
+        "maxDetailPages": 40
+      }
+    }
+  ]
+}

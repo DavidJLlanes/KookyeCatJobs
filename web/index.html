@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Ofertas de empleo en León · KookyeCat Jobs</title>
+  <meta name="description" content="Ofertas de empleo en León y alrededores: portales y webs de empresas locales en un solo sitio. Sin registro.">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#000000">
+  <link rel="stylesheet" href="assets/css/tokens.css">
+  <link rel="stylesheet" href="assets/css/base.css">
+  <link rel="stylesheet" href="assets/css/layout.css">
+  <link rel="stylesheet" href="assets/css/search.css">
+  <link rel="stylesheet" href="assets/css/job-card.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container site-header__inner">
+      <a class="brand" href="./"><span class="brand__mark" aria-hidden="true"></span>KookyeCat <b>Jobs</b></a>
+      <p class="site-header__city">León y alrededores</p>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <h1 class="hero__title">Empleo en León, en un solo sitio</h1>
+      <p class="hero__text">Ofertas de portales y de webs de empresas de la zona. Sin registro.</p>
+    </section>
+
+    <form id="search-form" class="search" role="search" autocomplete="off">
+      <label class="field field--grow">
+        <span class="field__label">Buscar</span>
+        <input id="f-q" class="field__control" type="search" name="q" placeholder="Puesto, empresa o palabra clave" maxlength="80">
+      </label>
+      <label class="field field--wide">
+        <span class="field__label">Zona</span>
+        <select id="f-ring" class="field__control" name="ring"></select>
+      </label>
+      <label class="field">
+        <span class="field__label">Municipio</span>
+        <select id="f-municipality" class="field__control" name="municipality">
+          <option value="">Todos</option>
+        </select>
+      </label>
+      <label class="field">
+        <span class="field__label">Orden</span>
+        <select id="f-sort" class="field__control" name="sort">
+          <option value="recent">Más recientes</option>
+          <option value="company">Empresa (A–Z)</option>
+        </select>
+      </label>
+    </form>
+
+    <p id="status" class="status" role="status" aria-live="polite">Cargando ofertas…</p>
+    <ul id="results" class="results"></ul>
+    <div class="more"><button id="more" class="btn" type="button" hidden>Mostrar más ofertas</button></div>
+
+    <noscript><p class="status">Esta página necesita JavaScript para mostrar las ofertas.</p></noscript>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container site-footer__inner">
+      <p>Cada oferta enlaza a su fuente original. <a href="bot.html">Sobre nuestro rastreador</a></p>
+      <p>Un proyecto de <a href="https://kookyecat.dev">Kookye Cat</a></p>
+    </div>
+  </footer>
+
+  <script type="module" src="assets/js/main.js"></script>
+</body>
+</html>

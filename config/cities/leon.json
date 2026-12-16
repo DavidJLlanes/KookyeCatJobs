@@ -1,0 +1,34 @@
+{
+  "slug": "leon",
+  "name": "León",
+  "country": "ES",
+  "rings": {
+    "0": "León capital",
+    "1": "Alfoz de León",
+    "2": "Provincia cercana"
+  },
+  "ignore": ["Castilla y León", "Castilla León"],
+  "reject": ["Nuevo León", "Guanajuato", "México", "Nicaragua", "Gto"],
+  "municipalities": [
+    { "name": "León", "ring": 0, "aliases": ["León capital", "Armunia", "Puente Castro"] },
+
+    { "name": "San Andrés del Rabanedo", "ring": 1, "aliases": ["Trobajo del Camino", "Trobajo"] },
+    { "name": "Villaquilambre", "ring": 1, "aliases": ["Navatejera", "Villaobispo de las Regueras", "Villaobispo"] },
+    { "name": "Valverde de la Virgen", "ring": 1, "aliases": ["La Virgen del Camino", "Virgen del Camino", "Valdelafuente"] },
+    { "name": "Santovenia de la Valdoncina", "ring": 1, "aliases": [] },
+    { "name": "Onzonilla", "ring": 1, "aliases": [] },
+    { "name": "Chozas de Abajo", "ring": 1, "aliases": [] },
+    { "name": "Sariegos", "ring": 1, "aliases": [] },
+    { "name": "Villaturiel", "ring": 1, "aliases": [] },
+    { "name": "Cuadros", "ring": 1, "aliases": [] },
+    { "name": "Garrafe de Torío", "ring": 1, "aliases": [] },
+    { "name": "Valdefresno", "ring": 1, "aliases": [] },
+
+    { "name": "Mansilla de las Mulas", "ring": 2, "aliases": [] },
+    { "name": "La Robla", "ring": 2, "aliases": [] },
+    { "name": "La Pola de Gordón", "ring": 2, "aliases": ["Pola de Gordón"] },
+    { "name": "Valencia de Don Juan", "ring": 2, "aliases": [] },
+    { "name": "Astorga", "ring": 2, "aliases": [] },
+    { "name": "La Bañeza", "ring": 2, "aliases": [] }
+  ]
+}

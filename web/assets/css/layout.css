@@ -1,0 +1,22 @@
+.container { width: min(100% - 2rem, var(--container)); margin-inline: auto; }
+
+main { flex: 1; padding-bottom: var(--space-8); }
+
+.site-header { border-bottom: 1px solid var(--kc-line); }
+.site-header__inner { display: flex; align-items: center; justify-content: space-between; padding-block: var(--space-4); }
+.site-header__city { font: 0.8rem var(--font-mono); color: var(--kc-muted); }
+
+.brand { font: 800 1.15rem var(--font-display); color: var(--kc-text); text-decoration: none; display: inline-flex; align-items: center; gap: var(--space-2); }
+.brand b { color: var(--kc-blue); }
+.brand__mark { width: 0.9rem; height: 0.9rem; background: var(--kc-blue); box-shadow: 3px 3px 0 var(--kc-cyan); }
+
+.hero { padding-block: var(--space-8) var(--space-6); }
+.hero__title { font-size: clamp(1.8rem, 5vw, 2.8rem); }
+.hero__text { color: var(--kc-muted); margin-top: var(--space-2); }
+
+.prose { padding-block: var(--space-8); display: grid; gap: var(--space-4); }
+.prose h2 { font-size: 1.2rem; margin-top: var(--space-4); }
+.prose ul { margin: 0; padding-left: 1.2rem; display: grid; gap: var(--space-2); }
+
+.site-footer { border-top: 1px solid var(--kc-line); color: var(--kc-muted); font-size: 0.85rem; }
+.site-footer__inner { display: flex; flex-wrap: wrap; gap: var(--space-2) var(--space-6); justify-content: space-between; padding-block: var(--space-4); }

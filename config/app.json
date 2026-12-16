@@ -1,0 +1,12 @@
+{
+  "userAgent": "KookyeCatJobsBot/0.1 (+https://djl.com.es/jobs/bot.html)",
+  "http": {
+    "timeoutMs": 15000,
+    "minDelayMs": 1500,
+    "maxBytes": 2000000,
+    "retries": 2
+  },
+  "expireAfterMissedRuns": 3,
+  "dbPath": "var/jobs.db",
+  "distDir": "dist"
+}

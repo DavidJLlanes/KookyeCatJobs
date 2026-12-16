@@ -1,0 +1,84 @@
+# KookyeCatJobs
+
+Agregador de ofertas de empleo: portales + webs de empresas locales. **Hoy solo León y alrededores**, pero diseñado para añadir ciudades sin refactorizar.
+
+Despliegue: `https://djl.com.es/jobs/` → `/var/www/djl.com.es/jobs` (web estática; el código NO vive en el webroot).
+
+> Este archivo es la memoria del proyecto. **Actualízalo en cada sesión**: añade lo hecho en "Registro" y mueve/añade ideas en "Plan futuro".
+
+## Reglas del proyecto
+
+- Hablar y documentar en **español** (código e identificadores en inglés).
+- Node ≥ 20, ESM. Única dependencia permitida de entrada: `better-sqlite3`. Cualquier otra necesita justificación aquí.
+- **Una responsabilidad por archivo**. Objetivo ≤ 120 líneas; nunca > 200. Si crece, se divide.
+- Dirección de dependencias (nada importa "hacia arriba"):
+  `core` ← `connectors` ← `pipeline` ← `cli`; `storage` lo usan `pipeline` y `export`; `web` solo lee `data/*.json`.
+- Una ciudad nueva = 2 archivos de config (`config/cities/<slug>.json`, `config/sources/<slug>.json`). Si hace falta tocar código, es un fallo de diseño.
+- Un conector nuevo = una carpeta en `src/connectors/` + una línea en el registro.
+- Rastreo educado: respetar `robots.txt`, User-Agent identificable, límite por host, timeouts. No scrapear fuentes que lo prohíban (Indeed, LinkedIn…); usar APIs oficiales.
+- Mostrar solo título, empresa, extracto corto y **enlace al original**. No copiar descripciones completas.
+- Web: sin registro, sin cookies, sin dependencias. Los datos se pintan **siempre con `textContent`** (nunca `innerHTML`).
+- Cada módulo con lógica lleva test en `test/` (espejo de `src/`). `npm test` debe pasar antes de cada commit.
+- Commits pequeños y en español.
+
+## Estructura
+
+```
+config/        app.json, cities/<slug>.json, sources/<slug>.json
+src/core/      modelo, normalización, ubicación, HTTP educado, config, log
+src/storage/   SQLite: migraciones y repositorios
+src/connectors/ un conector por tipo de fuente (jsonld, …) + registro
+src/pipeline/  run-source, run-city, build de ofertas
+src/export/    dedupe, JSON estático por ciudad, build del sitio
+src/discovery/ sondeo de URLs (¿JSON-LD? ¿qué ATS usa?)
+src/cli/       comandos: run, build, status, check
+web/           sitio estático (vanilla JS en módulos pequeños)
+scripts/       publish.sh, refresh.sh, serve.js
+deploy/        nginx y cron
+docs/          ARCHITECTURE, ADDING-A-SOURCE, DEPLOY
+test/          tests + fixtures
+```
+
+## Registro (qué se ha hecho)
+
+- **2026-12-16 · Fase 0 (base completa)** — Repo vacío → proyecto funcional, 54 tests en verde, archivo más largo: 85 líneas.
+  - Arquitectura: recolector Node + SQLite en el VPS → JSON estático por ciudad → web vanilla en `/jobs`.
+  - `core/`: normalización (texto, fechas, URLs, tipo de contrato), modelo `buildJob`, ubicación por área con anillos, cliente HTTP educado (robots.txt, límite por host, reintentos, timeouts, tope de tamaño).
+  - `storage/`: SQLite con migraciones; repos `jobs` (upsert + caducidad) y `runs`.
+  - `connectors/jsonld`: lee `JobPosting` (JSON-LD) en listados y fichas de detalle (`followLinks`).
+  - `pipeline/`, `export/` (dedupe entre fuentes, `jobs.json`/`meta.json` versionados), `discovery/` (`npm run check -- <url>`), CLI (`run`, `build`, `status`, `check`).
+  - `web/`: buscador estático (texto, zona, municipio, orden, estado en la URL, paginación), estilo Kookye Cat, página `bot.html` del rastreador. Verificada en Chrome headless (escritorio y móvil).
+  - Despliegue: `scripts/publish.sh` + `refresh.sh`, `deploy/nginx`, `deploy/cron`, `docs/DEPLOY.md`.
+  - Config de León: 18 municipios en 3 anillos (propuesta, ajustable). **Sin fuentes reales todavía** (solo un ejemplo desactivado).
+  - Pendiente de hacer por David en el VPS: clonar en `/opt/kookyecatjobs`, crear `/var/www/djl.com.es/jobs`, `npm ci --omit=dev`, `./scripts/publish.sh`, instalar el cron (pasos en `docs/DEPLOY.md`).
+
+## Decisiones tomadas
+
+- Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
+- Deduplicación **al exportar**, no al guardar (no destructiva). Solo se fusionan ofertas de fuentes distintas con la misma huella (título+empresa+municipio).
+- Una oferta desaparece tras 3 ejecuciones sin verla. Si una fuente devuelve 0 ofertas de golpe se considera sospechosa y no caduca nada.
+- Ubicación: "Castilla y León" se ignora; "Nuevo León/Guanajuato/México…" se rechazan.
+- Formato de datos versionado (`schemaVersion`) para poder evolucionar la web sin romper.
+
+## Siguiente paso (propuesto)
+
+1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
+2. Fase 1: elegir 10–20 empresas de León, ejecutar `npm run check` desde el VPS sobre sus páginas de empleo (el sandbox de Claude no tiene salida a internet abierta) y dar de alta las que den "Listo: jsonld".
+3. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
+
+## Plan futuro (ideas, sin orden)
+
+- [ ] Rellenar `config/sources/leon.json` con empresas reales de León (investigar sus páginas de empleo y ejecutar `npm run check -- <url>`).
+- [ ] Conectores por ATS: Personio, Workable, Factorial, Greenhouse, Lever, Teamtailor.
+- [ ] Conectores de APIs oficiales: InfoJobs, Adzuna, Jooble, SEPE/Empleate.
+- [ ] Conector genérico con IA como último recurso para webs raras.
+- [ ] Integrar el bot de Telegram existente (empleo-leon-bot) como consumidor de esta base de datos.
+- [ ] Alertas por Telegram/email por palabra clave (posible plan premium).
+- [ ] Páginas estáticas por oferta/sector/municipio para SEO (`export/static-pages`), sitemap y datos estructurados `JobPosting`.
+- [ ] Panel de salud de fuentes (qué scraper se ha roto).
+- [ ] Más ciudades: Ponferrada, Astorga, Valladolid… (solo config).
+- [ ] Fuentes propias de empresas: formulario para que publiquen ofertas gratis/destacadas.
+- [ ] Tipografías Kookye Cat (JetBrains Mono + Archivo) autoalojadas.
+- [ ] `web/`: `CITY_SLUG` fijo en `config.js`; al añadir una 2.ª ciudad, leerlo de la ruta (`/jobs/<ciudad>/`).
+- [ ] Codificación: el cliente HTTP asume UTF-8; si alguna web usa ISO-8859-1 habrá que leer el charset.
+- [ ] Alerta si una fuente lleva N ejecuciones en `error`/`empty` (hoy solo se ve con `npm run status`).
