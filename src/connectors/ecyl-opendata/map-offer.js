@@ -5,7 +5,14 @@ const FALLBACK_BASE = 'https://empleo.jcyl.es/';
 
 // Solo el municipio: si añadiéramos la provincia ("Ponferrada, León"), el filtro de área
 // reconocería "León" y metería en la capital toda la provincia.
-const locationOf = (offer) => collapseSpaces(offer.localidad_asset0);
+// ECyL escribe el artículo al final: "Bañeza (La)" → "La Bañeza".
+const ARTICLE_AT_END = /^(.+?)\s*\((el|la|los|las)\)$/i;
+
+function locationOf(offer) {
+  const name = collapseSpaces(offer.localidad_asset0);
+  const match = ARTICLE_AT_END.exec(name);
+  return match ? `${match[2]} ${match[1]}` : name;
+}
 
 /** Una oferta del JSON de datos abiertos de la Junta → oferta "cruda" que entiende `buildJob`. */
 export function mapOffer(offer) {

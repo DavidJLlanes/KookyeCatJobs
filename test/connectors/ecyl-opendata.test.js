@@ -49,3 +49,14 @@ test('la fuente de ECyL no tiene ubicación por defecto (sin municipio, se desca
   const source = loadSources('leon').find((s) => s.type === 'ecyl-opendata');
   assert.equal(source.defaultLocation, undefined);
 });
+
+test('mapOffer: pasa el artículo del final al principio y el área reconoce el municipio', () => {
+  const resolve = createAreaMatcher(loadCity('leon'));
+  const place = (localidad) => mapOffer({ titulo: 'x', localidad_asset0: localidad }).locationText;
+  assert.equal(place('Bañeza (La)'), 'La Bañeza');
+  assert.equal(place('Pola de Gordón (La)'), 'La Pola de Gordón');
+  assert.equal(place('Robla (La)'), 'La Robla');
+  assert.equal(resolve(place('Bañeza (La)')).ring, 2);
+  assert.equal(resolve(place('Robla (La)')).municipality, 'La Robla');
+  assert.equal(place('Onzonilla'), 'Onzonilla');
+});
