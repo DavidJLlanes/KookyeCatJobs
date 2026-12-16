@@ -4,6 +4,8 @@ import { readFileSync } from 'node:fs';
 import ecyl from '../../src/connectors/ecyl-opendata/index.js';
 import { mapOffer } from '../../src/connectors/ecyl-opendata/map-offer.js';
 import { getConnector } from '../../src/connectors/registry.js';
+import { loadCity, loadSources } from '../../src/core/config/load.js';
+import { createAreaMatcher } from '../../src/core/location/area-matcher.js';
 
 const body = readFileSync(new URL('../fixtures/json/ecyl-ofertas.json', import.meta.url), 'utf8');
 const http = { getText: async () => body };
@@ -16,7 +18,7 @@ test('el conector está registrado', () => {
 test('mapOffer: ubicación, enlace e identificador', () => {
   const raw = mapOffer(JSON.parse(body)[1]);
   assert.equal(raw.title, 'MOZOS DE ALMACÉN');
-  assert.equal(raw.locationText, 'Onzonilla, León');
+  assert.equal(raw.locationText, 'Onzonilla');
   assert.equal(raw.externalId, '1285700000002');
   assert.equal(raw.postedAt, '2026-12-14');
   assert.match(raw.url, /^https:\/\/empleo\.jcyl\.es\/.+1285700000002/);
@@ -35,4 +37,15 @@ test('collect: sin filtro devuelve todas', async () => {
 
 test('collect: rechaza un JSON que no es una lista', async () => {
   await assert.rejects(ecyl.collect(source, { http: { getText: async () => '{"a":1}' } }), /no es una lista/);
+});
+
+test('el área de León no se traga municipios de otras zonas de la provincia', () => {
+  const resolve = createAreaMatcher(loadCity('leon'));
+  assert.equal(resolve(mapOffer({ titulo: 'x', localidad_asset0: 'Ponferrada', provincia: 'León' }).locationText), null);
+  assert.equal(resolve(mapOffer({ titulo: 'x', localidad_asset0: 'Onzonilla', provincia: 'León' }).locationText).ring, 1);
+});
+
+test('la fuente de ECyL no tiene ubicación por defecto (sin municipio, se descarta)', () => {
+  const source = loadSources('leon').find((s) => s.type === 'ecyl-opendata');
+  assert.equal(source.defaultLocation, undefined);
 });

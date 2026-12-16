@@ -3,8 +3,9 @@ import { normalizeUrl } from '../../core/normalize/url.js';
 
 const FALLBACK_BASE = 'https://empleo.jcyl.es/';
 
-const locationOf = (offer) =>
-  [...new Set([offer.localidad_asset0, offer.provincia].map(collapseSpaces).filter(Boolean))].join(', ');
+// Solo el municipio: si añadiéramos la provincia ("Ponferrada, León"), el filtro de área
+// reconocería "León" y metería en la capital toda la provincia.
+const locationOf = (offer) => collapseSpaces(offer.localidad_asset0);
 
 /** Una oferta del JSON de datos abiertos de la Junta → oferta "cruda" que entiende `buildJob`. */
 export function mapOffer(offer) {

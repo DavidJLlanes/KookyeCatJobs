@@ -60,7 +60,8 @@ test/          tests + fixtures
 - **2026-12-16 · Primera fuente real: ECyL (datos abiertos)** — Resultado de `probe-candidates.sh` en el VPS: ninguna web dio JSON-LD (cemfe.org 404; ILDEFE, INCIBE y el buscador de ECyL sin JSON-LD ni ATS). La Junta publica las ofertas como JSON abierto (CC BY 4.0, diario).
   - Conector nuevo `src/connectors/ecyl-opendata/` (`index.js` + `map-offer.js`), registrado; filtra por `options.provinces` (["León"]); el dataset no trae empresa → `source.company` = "Oferta pública ECyL".
   - Fuente `ecyl-opendata` activada en `config/sources/leon.json`. `http.maxBytes` sube de 2 MB a 8 MB (el JSON regional pesa ~1,6 MB y crece).
-  - 59 tests en verde (5 nuevos, fixture `test/fixtures/json/ecyl-ofertas.json`). **Estructura del JSON vista solo por una muestra de 1500 bytes**: falta la primera ejecución real en el VPS para confirmarlo.
+  - **Fallo detectado en la primera ejecución real** (328 ofertas, 0 descartadas): el conector añadía la provincia a la ubicación ("Ponferrada, León") y el filtro de área reconocía "León" → toda la provincia entraba como capital (anillo 0). Corregido: la ubicación es solo el municipio y la fuente no lleva `defaultLocation`. Regla: **nunca pasar la provincia en `locationText`** ("León" es a la vez ciudad y provincia). Hay test de regresión.
+  - 61 tests en verde (7 nuevos, fixture `test/fixtures/json/ecyl-ofertas.json`). **Estructura del JSON vista solo por una muestra de 1500 bytes**: falta la primera ejecución real en el VPS para confirmarlo.
 
 ## Decisiones tomadas
 

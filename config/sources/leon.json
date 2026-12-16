@@ -7,7 +7,6 @@
       "enabled": true,
       "priority": 5,
       "company": "Oferta pública ECyL",
-      "defaultLocation": "León",
       "url": "https://datosabiertos.jcyl.es/web/jcyl/risp/es/empleo/ofertas-empleo/1284354353012.json",
       "options": {
         "provinces": [
