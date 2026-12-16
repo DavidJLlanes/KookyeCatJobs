@@ -71,6 +71,8 @@ test/          tests + fixtures
   - Fuente `ildefe` activada (prioridad 4, ubicación por defecto León; ILDEFE es intermediaria y no informa de la empresa).
   - `docs/ADDING-A-SOURCE.md` ahora lista los tres conectores. 67 tests en verde.
 
+- **2026-12-16 · Decisión: sin APIs de agregadores** — Adzuna es de pago (descartada por David) y Jooble/InfoJobs llevan clave y cupos; David prefiere no depender de APIs. Fuentes = webs propias de empresas y organismos públicos. Búsqueda de webs de empleo de Valcarce, Luengo, mAbxience, HP: **solo salen agregadores** (Jooble, Jobijoba, Jobtoday, InfoJobs); Luengo publica en un portal externo, no en su web. Sin URL de carreras propia verificada.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -83,14 +85,14 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. Primera ejecución real en el VPS: `git pull && npm run run && npm run build && npm run status`; revisar cuántas ofertas de ECyL caen en León/anillos y si el JSON tiene alguna rareza.
-3. Siguiente fuente: APIs oficiales de agregadores (Jooble, Adzuna, InfoJobs; necesitan clave de API de David), que cubren INSUD PHARMA y otras. Después, webs de Valcarce, Luengo y HP, y la URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: organismos públicos con oferta real (Ayuntamiento de León, Diputación/BOP, Universidad de León, ayuntamientos del alfoz) y las webs de empresa que David conozca. URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
 
 - [ ] Rellenar `config/sources/leon.json` con empresas reales de León (investigar sus páginas de empleo y ejecutar `npm run check -- <url>`).
 - [ ] Conectores por ATS: Personio, Workable, Factorial, Greenhouse, Lever, Teamtailor.
-- [ ] Conectores de APIs oficiales: InfoJobs, Adzuna, Jooble, SEPE/Empleate.
+- [ ] ~~Conectores de APIs de agregadores (InfoJobs, Adzuna, Jooble)~~ descartado por decisión de David (2026-12-16).
 - [ ] Conector genérico con IA como último recurso para webs raras.
 - [ ] Integrar el bot de Telegram existente (empleo-leon-bot) como consumidor de esta base de datos.
 - [ ] Alertas por Telegram/email por palabra clave (posible plan premium).
