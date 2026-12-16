@@ -51,6 +51,18 @@ npm run status                   # última ejecución y ofertas activas
 
 Si `status` marca `empty`, la web ha cambiado o dejó de tener ofertas: la fuente se conserva y no caduca nada.
 
+## Conectores disponibles
+
+| `type` | Para qué | Opciones clave |
+|---|---|---|
+| `jsonld` | Webs con datos estructurados `JobPosting` | `pages`, `followLinks`, `maxDetailPages` |
+| `ecyl-opendata` | Ofertas del ECyL (datos abiertos de la Junta de Castilla y León) | `provinces` |
+| `wordpress` | Ofertas publicadas como entradas de WordPress (API REST: `/wp-json/wp/v2/posts`) | `categories`, `titleStrip`, `perPage` |
+
+Con `wordpress` solo se usan título, enlace y fecha (el contenido suele ser código del maquetador). La ubicación y la empresa salen de `defaultLocation` y `company`. Para encontrar la categoría: `curl -s https://web.es/wp-json/wp/v2/categories?_fields=id,slug,name,count`.
+
+**Cuidado con la ubicación:** nunca pases la provincia en el texto de ubicación ("León" es ciudad y provincia a la vez).
+
 ## Nuevo tipo de conector
 
 Ver "Puntos de extensión" en [ARCHITECTURE.md](ARCHITECTURE.md). Añade siempre test con HTML/JSON de ejemplo en `test/fixtures/`.

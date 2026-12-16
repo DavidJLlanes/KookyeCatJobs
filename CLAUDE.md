@@ -66,6 +66,11 @@ test/          tests + fixtures
 
 - **2026-12-16 · INSUD PHARMA descartada como fuente directa** — `jobs.insudpharma.com` es WordPress de marca sin ofertas (sitemap y API REST sin tipo de oferta); su botón "Find your job" va a una búsqueda de LinkedIn (no rastreable por regla del proyecto). Sus ofertas solo llegarán por APIs oficiales de agregadores. ILDEFE: `www.ildefe.es` redirige (301) a `ildefe.es`; mi primer sondeo sin `-L` salió vacío por eso. Pendiente de mirar su sección de ofertas.
 
+- **2026-12-16 · ILDEFE y conector `wordpress`** — ILDEFE no tiene JSON-LD, pero sus ofertas son entradas de WordPress (categoría 9 "Ofertas de Empleo", 3 ofertas) legibles por la API REST. Su contenido es código Divi con los datos en campos personalizados que la API no devuelve → solo título, enlace y fecha.
+  - Conector genérico `src/connectors/wordpress/` (`index.js` + `map-post.js`): `categories`, `titleStrip`, `perPage`. Reutilizable en cualquier web WordPress. Solo lee la primera página (100 entradas).
+  - Fuente `ildefe` activada (prioridad 4, ubicación por defecto León; ILDEFE es intermediaria y no informa de la empresa).
+  - `docs/ADDING-A-SOURCE.md` ahora lista los tres conectores. 67 tests en verde.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -78,9 +83,8 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. Primera ejecución real en el VPS: `git pull && npm run run && npm run build && npm run status`; revisar cuántas ofertas de ECyL caen en León/anillos y si el JSON tiene alguna rareza.
-3. Fase 1: buscar la web de carreras de INSUD PHARMA, Valcarce, Luengo y HP; revisar ILDEFE (portada sin enlaces útiles, ¿JavaScript?) y la URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
-4. Revisar `docs/ADDING-A-SOURCE.md`: documentar el conector `ecyl-opendata`.
-5. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
+3. Siguiente fuente: APIs oficiales de agregadores (Jooble, Adzuna, InfoJobs; necesitan clave de API de David), que cubren INSUD PHARMA y otras. Después, webs de Valcarce, Luengo y HP, y la URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
+4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
 

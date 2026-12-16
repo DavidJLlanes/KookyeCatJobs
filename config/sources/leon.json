@@ -15,6 +15,22 @@
       }
     },
     {
+      "id": "ildefe",
+      "name": "ILDEFE · Agencia de colocación del Ayuntamiento de León",
+      "type": "wordpress",
+      "enabled": true,
+      "priority": 4,
+      "company": "ILDEFE (agencia de colocación)",
+      "defaultLocation": "León",
+      "url": "https://ildefe.es/wp-json/wp/v2/posts",
+      "options": {
+        "categories": [
+          9
+        ],
+        "titleStrip": "^OFERTA\\s*[–-]\\s*"
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",

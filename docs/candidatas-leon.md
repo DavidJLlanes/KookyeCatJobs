@@ -8,7 +8,7 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 
 | Fuente | URL | Estado | Anillo | Conector esperado |
 |---|---|---|---|---|
-| ILDEFE (Ayuntamiento de León) | https://ildefe.es/ (`www` redirige a esta) | probada: portada sin JSON-LD | 0 | por descubrir: WordPress con API REST; sus ofertas también salen en InfoJobs/Jooble |
+| ILDEFE (Ayuntamiento de León) | https://ildefe.es/ (`www` redirige a esta) | **activa** | 0 | conector `wordpress` (categoría 9; 3 ofertas) |
 | FGULEM (Universidad de León) | sin URL (empleo@fgulem.es) | sin URL | 0 | por descubrir |
 | ECyL (Junta de Castilla y León) | https://empleo.jcyl.es/web/es/empleo-castilla-leon.html | vista | toda la provincia | probablemente específico (buscador propio) |
 | ECyL, oficina virtual | https://empleocastillayleon.jcyl.es/ | vista | toda la provincia | probablemente específico |
