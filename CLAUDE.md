@@ -64,6 +64,8 @@ test/          tests + fixtures
   - **Segundo fallo**: ECyL escribe el artículo al final ("Bañeza (La)", "Robla (La)", "Pola de Gordón (La)") y el filtro no los reconocía (~27 ofertas del anillo 2 perdidas). `map-offer.js` lo normaliza a "La Bañeza". Tras el filtro quedaron 142 ofertas y 186 descartadas; las mayores descartadas por municipio: Ponferrada 36, Villablino 12, Toreno 10, Bembibre 9, Sahagún 6, Cacabelos 6.
   - 62 tests en verde (8 nuevos, fixture `test/fixtures/json/ecyl-ofertas.json`). **Estructura del JSON vista solo por una muestra de 1500 bytes**: falta la primera ejecución real en el VPS para confirmarlo.
 
+- **2026-12-16 · INSUD PHARMA descartada como fuente directa** — `jobs.insudpharma.com` es WordPress de marca sin ofertas (sitemap y API REST sin tipo de oferta); su botón "Find your job" va a una búsqueda de LinkedIn (no rastreable por regla del proyecto). Sus ofertas solo llegarán por APIs oficiales de agregadores. ILDEFE: `www.ildefe.es` redirige (301) a `ildefe.es`; mi primer sondeo sin `-L` salió vacío por eso. Pendiente de mirar su sección de ofertas.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.

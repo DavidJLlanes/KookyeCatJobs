@@ -8,7 +8,7 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 
 | Fuente | URL | Estado | Anillo | Conector esperado |
 |---|---|---|---|---|
-| ILDEFE (Ayuntamiento de León) | https://www.ildefe.es/ | vista | 0 | por descubrir; sus ofertas también salen en InfoJobs/Jooble |
+| ILDEFE (Ayuntamiento de León) | https://ildefe.es/ (`www` redirige a esta) | probada: portada sin JSON-LD | 0 | por descubrir: WordPress con API REST; sus ofertas también salen en InfoJobs/Jooble |
 | FGULEM (Universidad de León) | sin URL (empleo@fgulem.es) | sin URL | 0 | por descubrir |
 | ECyL (Junta de Castilla y León) | https://empleo.jcyl.es/web/es/empleo-castilla-leon.html | vista | toda la provincia | probablemente específico (buscador propio) |
 | ECyL, oficina virtual | https://empleocastillayleon.jcyl.es/ | vista | toda la provincia | probablemente específico |
@@ -21,7 +21,7 @@ Notas de INCIBE: la página no lista ofertas activas; enlaza a `https://www.inci
 
 | Empresa | Sector | Anillo | Estado |
 |---|---|---|---|
-| INSUD PHARMA: Chemo, León Farma, Farmalan, mAbxience | farmacéutico | 0 y 1 (Armunia, Villaquilambre) | sin URL propia; sus ofertas solo se han visto en agregadores. Buscar su web de carreras |
+| INSUD PHARMA: Chemo, León Farma, Farmalan, mAbxience | farmacéutico | 0 y 1 (Armunia, Villaquilambre) | **descartada**: `jobs.insudpharma.com` es una web de marca (WordPress sin ofertas); "Find your job" enlaza a una búsqueda de LinkedIn, que no se rastrea. Sus ofertas solo llegan vía agregadores con API oficial (Jooble, Adzuna, InfoJobs) |
 | Grupo Valcarce | distribución de combustible | por confirmar | sin URL |
 | Agroalimentación Mendoza Pérez, Luengo | agroalimentación | por confirmar | sin URL |
 | HP (centro de servicios) | tecnología | 0 | sin URL |
