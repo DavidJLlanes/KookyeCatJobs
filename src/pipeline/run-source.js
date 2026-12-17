@@ -28,7 +28,10 @@ export async function runSource({ source, city, deps }) {
     summary.found = raws.length;
 
     // Una fuente que de pronto no devuelve nada suele estar rota: no caducamos nada.
-    if (raws.length === 0 && storage.jobs.countActiveBySource(source.id) > 0) {
+    // Excepción: si el conector descartó ofertas a propósito (`filteredOut`, p. ej. plazo vencido),
+    // que quede a 0 es normal y las antiguas deben poder caducar.
+    const suspicious = raws.length === 0 && !raws.filteredOut;
+    if (suspicious && storage.jobs.countActiveBySource(source.id) > 0) {
       summary.status = 'empty';
       summary.error = 'La fuente no devolvió ofertas (¿ha cambiado la web?)';
     } else {

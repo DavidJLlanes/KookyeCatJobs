@@ -77,3 +77,22 @@ test('tipo de fuente desconocido → error controlado', async () => {
   assert.equal(result.status, 'error');
   assert.match(result.error, /desconocido/);
 });
+
+test('fuente con todo vencido por plazo (filteredOut) no es "empty": las antiguas caducan', async () => {
+  const open = '<a class="o" href="/f/1">Plaza</a>';
+  const pages = { 'https://acme.es/lista': open, 'https://acme.es/f/1': fixture('ficha-plazo.html') };
+  const { storage, deps } = setup(pages);
+  const deadlineSource = { ...source, type: 'html-selectors', url: 'https://acme.es/lista',
+    options: { item: 'a.o', detail: { deadline: 'Fecha fin de presentación de instancias' } } };
+
+  deps.clock = () => new Date('2026-12-10T10:00:00Z'); // plazo (16 dic) aún vigente
+  assert.equal((await runSource({ source: deadlineSource, city, deps })).inserted, 1);
+
+  let day = Date.parse('2026-12-17T10:00:00Z'); // ya vencido
+  deps.clock = () => new Date((day += 3600 * 1000));
+  await runSource({ source: deadlineSource, city, deps });
+  const last = await runSource({ source: deadlineSource, city, deps });
+  assert.equal(last.status, 'ok');
+  assert.equal(last.expired, 1);
+  assert.equal(storage.jobs.listActive('leon').length, 0);
+});

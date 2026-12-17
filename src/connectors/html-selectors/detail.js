@@ -36,6 +36,8 @@ export function extractLabeled(html, labels) {
 /**
  * Abre la ficha de cada oferta y completa empresa/ubicación. Si una ficha falla, se queda el listado.
  * Con el campo `deadline` en `labels`, descarta las ofertas cuyo plazo ya pasó (`today` = "YYYY-MM-DD").
+ * El array devuelto lleva `filteredOut` (cuántas se descartaron): así `run-source` distingue
+ * "todo vencido" (normal) de "la web ya no devuelve nada" (posible rotura).
  */
 export async function enrichFromDetails(raws, labels, http, today) {
   const limit = Math.min(raws.length, HARD_MAX_DETAILS);
@@ -51,5 +53,7 @@ export async function enrichFromDetails(raws, labels, http, today) {
       // ficha inaccesible: se conserva lo del listado
     }
   }
-  return raws.filter((raw) => !expired.has(raw));
+  const kept = raws.filter((raw) => !expired.has(raw));
+  kept.filteredOut = expired.size;
+  return kept;
 }
