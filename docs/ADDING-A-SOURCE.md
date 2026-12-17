@@ -59,7 +59,7 @@ Si `status` marca `empty`, la web ha cambiado o dejó de tener ofertas: la fuent
 | `ecyl-opendata` | Ofertas del ECyL (datos abiertos de la Junta de Castilla y León) | `provinces` |
 | `wordpress` | Ofertas publicadas como entradas de WordPress (API REST: `/wp-json/wp/v2/posts`) | `categories`, `titleStrip`, `perPage` |
 | `jcyl-convocatorias` | Convocatorias y bolsas de empleo público de la Junta (datos abiertos JSON) | `provinces` (obligatorio) |
-| `html-selectors` | Listados HTML normales, sin JSON-LD ni API ni JavaScript obligatorio | `item` (obligatorio), `title`, `link`, `company`, `location`, `date`, `next`, `maxPages` |
+| `html-selectors` | Listados HTML normales, sin JSON-LD ni API ni JavaScript obligatorio | `item` (obligatorio), `title`, `link`, `company`, `location`, `date`, `next`, `maxPages`, `detail` (etiquetas de la ficha: empresa, ubicación) |
 
 Con `wordpress` solo se usan título, enlace y fecha (el contenido suele ser código del maquetador). La ubicación y la empresa salen de `defaultLocation` y `company`. Para encontrar la categoría: `curl -s https://web.es/wp-json/wp/v2/categories?_fields=id,slug,name,count`.
 
