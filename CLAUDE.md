@@ -116,6 +116,8 @@ test/          tests + fixtures
 - **2026-12-17 · Talento León y Proconsi** — `check` en el VPS: **Talento León** (`talento.ildefe.es/ofertas-de-trabajo/`, 3 ofertas: TEDRA, AQUACORP, Leasba) y **Proconsi** (`proconsi.com/talento/`, 6 ofertas, plugin WPR Grid) leen bien con `html-selectors`; ambas activadas (prioridades 3 y 2, ubicación por defecto León). **Syva**: su web solo trae noticias, pero el botón "Ofertas activas" lleva a `syva.epreselec.com` (ATS Epreselec) → por sondear. **Oblanca**: sin listado visible (¿JavaScript?). Renfe/DomusVi/Securitas sin sondear (portales nacionales).
   - Dudas: la página de Talento León figuraba como modificada en 2023 (puede estar desactualizada: si sus 3 ofertas no cambian nunca, no caducarán); en Proconsi la empresa de cada oferta puede no ser Proconsi (un fragmento mostraba "Noravan, empresa") y no hay ubicación en el listado. **Verificado en el VPS (2026-12-17)**: `talento-leon` 3 encontradas (3 en la base), `proconsi` 6 encontradas y 5 en la base (dos comparten enlace o fingerprint); 0 descartadas. La web publica 204 ofertas de 11 empresas. `syva.epreselec.com` responde **HTTP 405** al cliente (robots permitido): no se puede leer así; aparcada.
 
+- **2026-12-17 · Syva: diagnóstico** — `curl` en el VPS a `syva.epreselec.com` (`/`, `/robots.txt`, `/sitemap.xml`): las tres rutas devuelven HTTP 405 con el mismo HTML de 13580 bytes, detrás de CloudFront. El cuerpo es una página "Pardon Our Interruption" con CAPTCHA de Geetest (`gt.js`): **muro antibot, no un fallo del cliente**. Decisión: no se evade (ni CAPTCHA, ni disfraz de navegador). Vías limpias: pedir a Syva autorización para `KookyeCatJobsBot` o un feed de ofertas; mientras tanto, entrada manual si David quiere. Fuente no configurada.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -128,7 +130,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: verificar `boe-convocatorias` en el VPS (sustituye a los ayuntamientos del alfoz), URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); sondear Renfe, DomusVi y Securitas con `check`; URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)

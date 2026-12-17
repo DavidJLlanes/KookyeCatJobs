@@ -10,7 +10,7 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 |---|---|---|---|---|
 | ILDEFE (Ayuntamiento de León) | https://ildefe.es/ (`www` redirige a esta) | **activa** | 0 | conector `wordpress` (categoría 9; 3 ofertas) |
 | Talento León (ILDEFE) · ofertas | https://talento.ildefe.es/ofertas-de-trabajo/ | **activada** (`talento-leon`) | 0 | `html-selectors`; vista por WebFetch: 3 ofertas ("Título - Empresa" + enlace "Leer más"), sin ubicación ni fecha; la página marca 2023 |
-| Syva (portal propio) | https://syva.es/trabaja-con-nosotros/ | **sin ofertas en su web** | 0 | solo noticias; su botón "Ofertas activas" lleva a `https://syva.epreselec.com/` (ATS Epreselec): `check` da HTTP 405, aparcada |
+| Syva (portal propio) | https://syva.es/trabaja-con-nosotros/ | **sin ofertas en su web** | 0 | solo noticias; su botón "Ofertas activas" lleva a `https://syva.epreselec.com/` (ATS Epreselec): `check` da HTTP 405 = muro antibot (CAPTCHA Geetest); pendiente de autorización de Syva |
 | Proconsi (portal de talento) | https://proconsi.com/talento/ | **activada** (`proconsi`) | 0 | del PDF (fila V); el PDF enlaza esta misma URL para Noravan (revisar) |
 | Oblanca | https://www.oblanca.es/es/trabaja-con-nosotros | **sin listado visible** | 0 | `check`: sin JSON-LD ni bloques repetidos; ¿JavaScript? (caso Scrapling) |
 | Renfe | https://empleo.renfe.com | **por sondear** | 0 | del PDF (fila V); portal nacional, filtrar León |
