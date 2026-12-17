@@ -45,6 +45,19 @@
       }
     },
     {
+      "id": "ule-convocatorias",
+      "name": "Universidad de León · Convocatorias PTGAS y PDI",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 3,
+      "company": "Universidad de León",
+      "defaultLocation": "León",
+      "url": "https://www.unileon.es/convocatorias-ptgas-pdi",
+      "options": {
+        "item": "div.views-field.views-field-title"
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",

@@ -25,3 +25,8 @@ test('probeUrl: el veredicto menciona html-selectors cuando hay listado', async 
   assert.match(report.verdict, /html-selectors/);
   assert.equal(report.selectors[0].selector, 'ul.l > li.o');
 });
+
+test('suggestSelectors: ignora menús repetidos aunque no estén dentro de <nav>', () => {
+  const links = [1, 2, 3, 4].map((n) => `<div class="menu_principal-enlace"><a href="/s${n}">Sección número ${n} del sitio</a></div>`).join('');
+  assert.deepEqual(suggestSelectors(`<main>${links}</main>`, 'https://w.example/'), []);
+});

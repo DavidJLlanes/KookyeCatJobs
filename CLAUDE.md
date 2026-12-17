@@ -92,6 +92,9 @@ test/          tests + fixtures
   - `npm run check -- <url>` ahora detecta bloques HTML repetidos y propone el selector `item` con ejemplos (`src/discovery/suggest-selectors.js`, ignora nav/header/footer, mínimo 3 bloques con enlaces distintos). Si no hay ninguno, el veredicto avisa de que quizá se cargue con JavaScript (caso de Scrapling). 83 tests en verde.
   - Pendiente: ejecutar `check` en el VPS sobre ULE y Diputación y, según salga, configurar `html-selectors`.
 
+- **2026-12-17 · Primera fuente `html-selectors`: Universidad de León** — `check` en el VPS: `/convocatorias-ptgas-pdi` (robots permitido, 20 convocatorias en `div.views-field.views-field-title`) → fuente `ule-convocatorias` activada (prioridad 3, empresa "Universidad de León", ubicación León). `/personal/pas/bolsas-de-trabajo` descartada (PDFs de resoluciones y reglamentos). Diputación: los selectores detectados eran de menús (falso positivo) → `suggest-selectors` ahora ignora clases `menu|nav|breadcrumb|pager|paginat|footer|header|sidebar|social`; su listado real sigue sin verse. 84 tests.
+  - Límites conocidos de `ule-convocatorias`: la página no da fechas, así que puede incluir convocatorias ya cerradas mientras sigan listadas; solo se lee la 1.ª página (20). **Pendiente de verificar en el VPS** tras `git pull && npm run run`.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.

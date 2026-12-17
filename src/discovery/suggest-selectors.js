@@ -5,6 +5,8 @@ import { normalizeUrl } from '../core/normalize/url.js';
 const SAFE_CLASS = /^[\w-]+$/;
 const MIN_ITEMS = 3;
 const MAX_CANDIDATES = 3;
+// Clases de menús, paginadores y similares: se repiten pero no son ofertas.
+const NOT_A_LISTING = /menu|nav|breadcrumb|pager|paginat|footer|header|sidebar|social/i;
 
 function selectorOf($el) {
   const el = $el.get(0);
@@ -38,7 +40,7 @@ export function suggestSelectors(html, pageUrl) {
   });
 
   return [...groups]
-    .filter(([, items]) => items.length >= MIN_ITEMS)
+    .filter(([selector, items]) => items.length >= MIN_ITEMS && !NOT_A_LISTING.test(selector))
     .map(([selector, items]) => {
       const distinct = new Set(items.map((i) => firstLink(i).attr('href'))).size;
       return { selector, count: items.length, matches: $(selector).length, distinct, items };
