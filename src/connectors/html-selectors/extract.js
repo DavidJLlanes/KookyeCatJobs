@@ -8,7 +8,8 @@ const textOf = ($scope, selector) => (selector ? collapseSpaces($scope.find(sele
 function linkOf($item, $title, selector) {
   const $node = selector ? $item.find(selector).first() : $title;
   if ($node.is('a[href]')) return $node.attr('href');
-  return $node.find('a[href]').first().attr('href') ?? $item.find('a[href]').first().attr('href');
+  const own = $item.is('a[href]') ? $item.attr('href') : undefined; // el item puede ser el propio <a>
+  return $node.find('a[href]').first().attr('href') ?? own ?? $item.find('a[href]').first().attr('href');
 }
 
 function dateOf($item, selector) {

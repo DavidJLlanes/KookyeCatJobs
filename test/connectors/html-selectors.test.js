@@ -114,3 +114,10 @@ test('include: en un listado nacional solo se conservan los items que nombran la
   const { raws } = extractPage(html, 'https://x.test/', { item: 'li', include: 'le[oó]n' });
   assert.deepEqual(raws.map((r) => r.url), ['https://x.test/a']);
 });
+
+test('el item puede ser el propio enlace; título y ubicación salen de elementos internos', () => {
+  const html = '<div class="jobs-list"><a class="job" href="/es/talento/admin/"><h3>Administrador/a de Sistemas</h3><div class="job-meta"><span>Tecnología</span> <span>León</span> <span>Híbrido</span></div></a></div>';
+  const { raws } = extractPage(html, 'https://x.test/es/talento/', { item: 'div.jobs-list a.job', title: 'h3', location: '.job-meta span:nth-child(2)' });
+  assert.equal(raws.length, 1);
+  assert.deepEqual([raws[0].title, raws[0].locationText, raws[0].url], ['Administrador/a de Sistemas', 'León', 'https://x.test/es/talento/admin/']);
+});

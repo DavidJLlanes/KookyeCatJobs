@@ -218,6 +218,21 @@
         },
         "maxDetailPages": 20
       }
+    },
+    {
+      "id": "tedra",
+      "name": "Tedra · Talento",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 2,
+      "company": "Tedra",
+      "defaultLocation": "León",
+      "url": "https://tedra.es/es/talento/",
+      "options": {
+        "item": "div.jobs-list a.job",
+        "title": "h3",
+        "location": ".job-meta span:nth-child(2)"
+      }
     }
   ]
 }
