@@ -9,6 +9,13 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 | Fuente | URL | Estado | Anillo | Conector esperado |
 |---|---|---|---|---|
 | ILDEFE (Ayuntamiento de León) | https://ildefe.es/ (`www` redirige a esta) | **activa** | 0 | conector `wordpress` (categoría 9; 3 ofertas) |
+| Talento León (ILDEFE) · ofertas | https://talento.ildefe.es/ofertas-de-trabajo/ | **por sondear** | 0 | `html-selectors`; vista por WebFetch: 3 ofertas ("Título - Empresa" + enlace "Leer más"), sin ubicación ni fecha; la página marca 2023 |
+| Syva (portal propio) | https://syva.es/trabaja-con-nosotros/ | **por sondear** | 0 | del PDF `empresas_empleo_leon` (fila V) |
+| Proconsi (portal de talento) | https://proconsi.com/talento/ | **por sondear** | 0 | del PDF (fila V); el PDF enlaza esta misma URL para Noravan (revisar) |
+| Oblanca | https://www.oblanca.es/es/trabaja-con-nosotros | **por sondear** | 0 | del PDF (fila C: candidatura, vacantes sin confirmar) |
+| Renfe | https://empleo.renfe.com | **por sondear** | 0 | del PDF (fila V); portal nacional, filtrar León |
+| DomusVi | https://trabajaconnosotros.domusvi.es | **por sondear** | 0 | del PDF (fila V); portal nacional, filtrar León |
+| Securitas | https://jobs.securitas.es | **por sondear** | 0 | del PDF (fila V); portal nacional, filtrar León |
 | Junta CyL · convocatorias de empleo público | https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/convocatoriaspublicas/1284165772128.json | **activa** | 6 | conector `jcyl-convocatorias`; solo la Junta; 3 abiertas de León el 2026-12-16 |
 | Universidad de León · convocatorias PTGAS/PDI | https://www.unileon.es/convocatorias-ptgas-pdi | **activa** (a verificar) | 3 | `html-selectors`, `item: div.views-field.views-field-title`; 20 por página; sin fechas ni paginación. `/personal/pas/bolsas-de-trabajo` descartada (resoluciones y reglamentos, no ofertas) |
 | Diputación de León · empleo | https://www.dipuleon.es/anuncios-y-convocatorias/empleo/ | **aparcada** | – | la página es un registro de novedades por convocatoria (texto con fecha, sin enlace por oferta) y los plazos vistos ya han cerrado; revisar si aparece una con plazo abierto |
