@@ -56,7 +56,9 @@
       "options": {
         "item": "div.views-field.views-field-title",
         "sentenceCase": true,
-        "detail": { "deadline": "Fecha fin de presentación de instancias" }
+        "detail": {
+          "deadline": "Fecha fin de presentación de instancias"
+        }
       }
     },
     {
@@ -71,7 +73,10 @@
       "options": {
         "item": "div.card-body",
         "title": "h4.card-title",
-        "detail": { "company": "Empresa:", "location": "Ubicación:" }
+        "detail": {
+          "company": "Empresa:",
+          "location": "Ubicación:"
+        }
       }
     },
     {
@@ -81,7 +86,12 @@
       "enabled": true,
       "priority": 6,
       "url": "https://www.boe.es/datosabiertos/api/boe/sumario/",
-      "options": { "provinces": ["León"], "days": 28 }
+      "options": {
+        "provinces": [
+          "León"
+        ],
+        "days": 28
+      }
     },
     {
       "id": "talento-leon",
@@ -128,6 +138,85 @@
           "pattern": "/empleo/[a-z0-9-]+"
         },
         "maxDetailPages": 40
+      }
+    },
+    {
+      "id": "leasba",
+      "name": "Leasba · Careers",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 2,
+      "company": "Leasba",
+      "defaultLocation": "León",
+      "url": "https://www.leasba.com/careers/",
+      "options": {
+        "item": "div.vacant",
+        "title": "a.title",
+        "location": "div.location"
+      }
+    },
+    {
+      "id": "deichmann",
+      "name": "Deichmann · Empleo (tiendas de León)",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 3,
+      "company": "Deichmann",
+      "defaultLocation": "León",
+      "url": "https://deichmann-es.teamtailor.com/jobs",
+      "options": {
+        "item": "ul#jobs_list_container > li",
+        "title": "a",
+        "include": "Le[oó]n",
+        "exclude": "Ponferrada|Bierzo|Astorga|Villablino|Bembibre|Cacabelos|Bañeza|Sahagún|Toreno"
+      }
+    },
+    {
+      "id": "merkal",
+      "name": "Merkal · Empleo (tiendas de León)",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 3,
+      "company": "Merkal",
+      "defaultLocation": "León",
+      "url": "https://jobs.merkal.com/jobs",
+      "options": {
+        "item": "ul#jobs_list_container > li",
+        "title": "a",
+        "include": "Le[oó]n",
+        "exclude": "Ponferrada|Bierzo|Astorga|Villablino|Bembibre|Cacabelos|Bañeza|Sahagún|Toreno"
+      }
+    },
+    {
+      "id": "belros",
+      "name": "Belros · Empleo (tiendas de León)",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 3,
+      "company": "Belros",
+      "defaultLocation": "León",
+      "url": "https://empleo.belros.com/",
+      "options": {
+        "item": "ul#jobs_list_container > li",
+        "title": "a",
+        "include": "Le[oó]n",
+        "exclude": "Ponferrada|Bierzo|Astorga|Villablino|Bembibre|Cacabelos|Bañeza|Sahagún|Toreno"
+      }
+    },
+    {
+      "id": "xeridia",
+      "name": "Xeridia · Empleo",
+      "type": "jsonld",
+      "enabled": true,
+      "priority": 2,
+      "company": "Xeridia",
+      "defaultLocation": "León",
+      "url": "https://www.xeridia.com/empleo/",
+      "options": {
+        "followLinks": {
+          "pattern": "/empleo/empleo-[a-z0-9-]+"
+        },
+        "maxDetailPages": 20
       }
     }
   ]
