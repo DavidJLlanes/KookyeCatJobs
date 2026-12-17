@@ -143,6 +143,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Publicado en producción** — `build` + `publish.sh` en el VPS: la web muestra **190 ofertas de 14 empresas** (antes ~196 de 9: caducan las ULE vencidas y las de Proconsi que no eran ofertas; suben las empresas por Leasba, Tedra, Xeridia y los retoques de Talento León). Sin revisar a ojo en la web: títulos de la ULE en frase y empresa de Talento León.
 
+- **2026-12-17 · Contacto de `web/bot.html`** — El contacto pasa de davidjimenezllanes.es a davidjllanes.es.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
