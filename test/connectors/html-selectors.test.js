@@ -1,0 +1,65 @@
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
+import connector from '../../src/connectors/html-selectors/index.js';
+import { extractPage } from '../../src/connectors/html-selectors/extract.js';
+import { getConnector } from '../../src/connectors/registry.js';
+
+const read = (name) => readFileSync(new URL(`../fixtures/html/${name}`, import.meta.url), 'utf8');
+const page1 = read('listado-empleo.html');
+const page2 = read('listado-empleo-2.html');
+const options = {
+  item: 'li.oferta', title: 'h3', link: 'a', company: '.org', location: '.lugar', date: 'time, .fecha', next: 'a.sig',
+};
+const URL1 = 'https://web.example/empleo/';
+
+test('el conector está registrado', () => {
+  assert.equal(getConnector('html-selectors'), connector);
+});
+
+test('extractPage: título, enlace absoluto sin tracking, empresa, lugar y fecha', () => {
+  const { raws } = extractPage(page1, URL1, options);
+  assert.equal(raws.length, 2);
+  assert.deepEqual(
+    { title: raws[0].title, url: raws[0].url, company: raws[0].company, locationText: raws[0].locationText, postedAt: raws[0].postedAt },
+    { title: 'Auxiliar administrativo', url: 'https://web.example/empleo/101', company: 'Ayuntamiento de Ejemplo', locationText: 'León', postedAt: '2026-12-10' },
+  );
+  assert.equal(raws[1].url, 'https://otra.example/o/102');
+  assert.equal(raws[1].postedAt, '12/12/2026');
+  assert.equal(raws[0].externalId, raws[0].url);
+});
+
+test('extractPage: descarta items sin enlace válido y devuelve la página siguiente', () => {
+  const { raws, nextUrl } = extractPage(page1, URL1, options);
+  assert.ok(!raws.some((r) => /Sin enlace|roto/.test(r.title)));
+  assert.equal(nextUrl, 'https://web.example/empleo/?pagina=2');
+});
+
+test('extractPage: sin `title` ni `link`, usa el texto del item y su primer enlace', () => {
+  const { raws } = extractPage('<a class="o" href="/x">Camarero/a</a>', URL1, { item: 'a.o' });
+  assert.deepEqual([raws[0].title, raws[0].url], ['Camarero/a', 'https://web.example/x']);
+});
+
+test('collect: sigue la paginación hasta maxPages y no repite páginas', async () => {
+  const calls = [];
+  const http = { getText: async (u) => (calls.push(u), calls.length === 1 ? page1 : page2) };
+  const source = { url: URL1, options: { ...options, maxPages: 3 } };
+  const raws = await connector.collect(source, { http });
+  assert.deepEqual(raws.map((r) => r.title), ['Auxiliar administrativo', 'Peón de jardinería', 'Conductor']);
+  assert.equal(calls.length, 2); // la 2.ª página no trae "siguiente"
+});
+
+test('collect: por defecto lee una sola página, con tope duro de 10', async () => {
+  let calls = 0;
+  const http = { getText: async () => (calls += 1, page1) };
+  await connector.collect({ url: URL1, options }, { http });
+  assert.equal(calls, 1);
+  calls = 0;
+  const loop = { getText: async (u) => (calls += 1, `<li class="oferta"><a href="/${calls}">T${calls}</a></li><a class="sig" href="/p${calls}">s</a>`) };
+  await connector.collect({ url: URL1, options: { item: 'li.oferta', next: 'a.sig', maxPages: 99 } }, { http: loop });
+  assert.equal(calls, 10);
+});
+
+test('collect: exige options.item', async () => {
+  await assert.rejects(connector.collect({ url: URL1, options: {} }, { http: { getText: async () => '' } }), /options\.item/);
+});

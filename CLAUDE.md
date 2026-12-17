@@ -9,7 +9,8 @@ Despliegue: `https://djl.com.es/jobs/` → `/var/www/djl.com.es/jobs` (web está
 ## Reglas del proyecto
 
 - Hablar y documentar en **español** (código e identificadores en inglés).
-- Node ≥ 20, ESM. Única dependencia permitida de entrada: `better-sqlite3`. Cualquier otra necesita justificación aquí.
+- Node ≥ 20, ESM. Dependencias permitidas: `better-sqlite3` (almacén) y `cheerio` (analizar HTML con selectores CSS en el conector `html-selectors`; es el equivalente en Node del parser de Scrapling). Cualquier otra necesita justificación aquí.
+- Herramientas en otros lenguajes (p. ej. Scrapling, Python): solo como programa externo opcional en `tools/`, con su propio entorno virtual, llamado por un conector. Nada del núcleo ni de `npm test` puede depender de ellas.
 - **Una responsabilidad por archivo**. Objetivo ≤ 120 líneas; nunca > 200. Si crece, se divide.
 - Dirección de dependencias (nada importa "hacia arriba"):
   `core` ← `connectors` ← `pipeline` ← `cli`; `storage` lo usan `pipeline` y `export`; `web` solo lee `data/*.json`.
@@ -80,6 +81,13 @@ test/          tests + fixtures
 
 - **2026-12-17 · Regla retirada: scraping de LinkedIn, Indeed, Glassdoor y ZipRecruiter** — David elimina la prohibición de rastrear esos portales (antes: "No scrapear fuentes que lo prohíban (Indeed, LinkedIn…); usar APIs oficiales"). Sigue en pie el resto del rastreo educado (robots.txt, User-Agent, límite por host, timeouts). **Ojo práctico**: el cliente HTTP respeta `robots.txt` y esos portales lo bloquean, así que quitar la regla no basta para rastrearlos; haría falta otra vía de acceso (decisión pendiente). Esto reabre el descarte de INSUD PHARMA, cuyas ofertas están en una búsqueda de LinkedIn. También se evaluó Scrapling (Python) frente a Cheerio (Node): propuesta de conector `html-selectors` con Cheerio y Scrapling reservado a webs con JS; **a la espera de que David elija**.
 
+- **2026-12-17 · Conector `html-selectors` (Cheerio) y revisión de repos de scraping** — Comparados Scrapling, Scrapy, Crawlee, Crawl4AI, Firecrawl, JobSpy, extruct y Cheerio. Conclusión: lo que nos faltaba era un parser de selectores CSS, no un framework de rastreo; se añade **`cheerio`** (única dependencia nueva) y no Python.
+  - `src/connectors/html-selectors/` (`index.js` + `extract.js`): `options.item/title/link/company/location/date/next/maxPages`. Paginación con tope duro de 10 páginas. Una web nueva = solo config. Usa el cliente HTTP educado (robots.txt, límite por host).
+  - 80 tests en verde (7 nuevos, fixtures `test/fixtures/html/`). `npm audit` marca `css-what` (moderado): solo es explotable si el selector lo controla un atacante; aquí los selectores salen de nuestra config. **No** aplicar `npm audit fix --force` (baja Cheerio a 0.22).
+  - **Scrapling queda en reserva**: solo si aparece una web que exija JavaScript o cambie mucho de maquetación (adaptive). Se montaría en `tools/` con venv propio.
+  - Descartado: JobSpy (LinkedIn/Indeed/Glassdoor/ZipRecruiter con proxies para evitar bloqueos; JobFunnel está archivado desde dic. 2025).
+  - Sin web real todavía que use `html-selectors`: falta sondear Ayuntamiento de León, ULE y Diputación desde el VPS.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -91,7 +99,7 @@ test/          tests + fixtures
 ## Siguiente paso (propuesto)
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
-2. Primera ejecución real en el VPS: `git pull && npm run run && npm run build && npm run status`; revisar cuántas ofertas de ECyL caen en León/anillos y si el JSON tiene alguna rareza.
+2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
 3. Siguiente fuente: Ayuntamiento de León, Diputación/BOP, Universidad de León y ayuntamientos del alfoz (no están en el dataset de la Junta; hay que sondear sus webs) y las webs de empresa que David conozca. URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 

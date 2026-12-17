@@ -1,0 +1,47 @@
+import * as cheerio from 'cheerio';
+import { collapseSpaces } from '../../core/normalize/text.js';
+import { normalizeUrl } from '../../core/normalize/url.js';
+
+const textOf = ($scope, selector) => (selector ? collapseSpaces($scope.find(selector).first().text()) : '');
+
+function linkOf($item, $title, selector) {
+  const $node = selector ? $item.find(selector).first() : $title;
+  if ($node.is('a[href]')) return $node.attr('href');
+  return $node.find('a[href]').first().attr('href') ?? $item.find('a[href]').first().attr('href');
+}
+
+function dateOf($item, selector) {
+  if (!selector) return null;
+  const $node = $item.find(selector).first();
+  return $node.attr('datetime') || collapseSpaces($node.text()) || null;
+}
+
+/**
+ * Extrae ofertas de una página HTML con selectores CSS (todos relativos a `item`, salvo `item`).
+ * `sel`: { item, title?, link?, company?, location?, date? }. Sin `title`, el título es el texto del item.
+ * Devuelve { raws, nextUrl }.
+ */
+export function extractPage(html, pageUrl, sel) {
+  const $ = cheerio.load(html);
+  const raws = [];
+  $(sel.item).each((_, element) => {
+    const $item = $(element);
+    const $title = sel.title ? $item.find(sel.title).first() : $item;
+    const title = collapseSpaces($title.text());
+    const url = normalizeUrl(linkOf($item, $title, sel.link), pageUrl);
+    if (!title || !url) return;
+    raws.push({
+      title,
+      company: textOf($item, sel.company),
+      url,
+      externalId: url,
+      locationText: textOf($item, sel.location),
+      postedAt: dateOf($item, sel.date),
+      employmentType: null,
+      salaryText: '',
+      description: '',
+    });
+  });
+  const nextUrl = sel.next ? normalizeUrl($(sel.next).first().attr('href'), pageUrl) : null;
+  return { raws, nextUrl };
+}
