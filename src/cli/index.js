@@ -12,7 +12,7 @@ function printHelp() {
 async function main() {
   const { values, positionals } = parseArgs({
     allowPositionals: true,
-    options: { city: { type: 'string' }, source: { type: 'string' } },
+    options: { city: { type: 'string' }, source: { type: 'string' }, only: { type: 'string' } },
   });
   const [name, ...rest] = positionals;
   const command = commands.get(name);

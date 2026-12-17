@@ -1,0 +1,201 @@
+# nº	estado (V verificado, C candidatura, P pendiente)	empresa	web corporativa (enlace del PDF empresas_empleo_leon.pdf)
+001	V	Syva	https://syva.es/trabaja-con-nosotros/
+002	V	Proconsi	https://proconsi.com/talento/
+003	C	Oblanca	https://www.oblanca.es/es/trabaja-con-nosotros
+004	P	mAbxience	https://mabxience.com
+005	P	PCI Pharma Services	https://pci.com
+006	P	Insud Pharma (León Farma y Farmalan)	https://insudpharma.com
+007	P	ADL BioPharma	https://adlbiopharma.com
+008	P	Curia	https://curiaglobal.com
+009	P	Miguélez	https://miguelez.com
+010	P	Lactiber	https://lactiber.com
+011	P	Patatas Hijolusa	https://hijolusa.es
+012	P	BA Glass	https://baglass.com
+013	P	DSM-Firmenich	https://dsm-firmenich.com
+014	P	Biomar Microbial Technologies	https://biomar.com
+015	P	HP SCDS	https://hp.com
+016	P	Indra / Minsait	https://indragroup.com
+017	P	Tecnosylva	https://technosylva.com
+018	P	Xeridia	https://xeridia.com
+019	P	Plain Concepts	https://plainconcepts.com
+020	P	INCOSA	https://incosa.es
+021	P	CDS (HPE)	https://hpe.com
+022	P	FDS (DXC)	https://dxc.com
+023	P	Telice	https://telice.com
+024	P	Telefónica Tech	https://telefonicatech.com
+025	P	iRiego	https://iriego.es
+026	P	Uniqoders	https://uniqoders.com
+027	P	Smartfense	https://smartfense.com
+028	P	Leasba	https://leasba.com
+029	P	SASCorp	https://sascorp.es
+030	P	SIA	https://sia.es
+031	P	SoftwareOne	https://softwareone.com
+032	P	Accenture	https://accenture.com
+033	P	Vexiza	https://vexiza.com
+034	P	NTT DATA	https://nttdata.com
+035	P	Aquacorp	https://aquacorp.es
+036	P	Tresca Ingeniería	https://tresca.es
+037	P	Fasugar	https://fasugar.es
+038	P	León Research	https://leonresearch.com
+039	P	Tedra	https://tedra.es
+040	P	IntegraMedia	https://integramedia.es
+041	P	S21sec	https://s21sec.com
+042	P	TCOMET	https://tcomet.com
+043	P	Konecta	https://grupokonecta.com
+044	P	PlusContacto	https://pluscontacto.com
+045	P	RBH Global	https://rbhglobal.com
+046	V	Noravan	https://proconsi.com/talento/
+047	P	Urbanbiker	https://urbanbiker.es
+048	P	Bikelec	https://bikelec.es
+049	P	Mercadona	https://mercadona.es
+050	P	Carrefour	https://carrefour.es
+051	P	Alimerka	https://alimerka.es
+052	P	Lidl	https://lidl.es
+053	P	DIA	https://dia.es
+054	P	Gadis	https://gadisa.es
+055	P	El Corte Inglés	https://elcorteingles.es
+056	P	Decathlon	https://decathlon.es
+057	P	Leroy Merlin	https://leroymerlin.es
+058	P	MediaMarkt	https://mediamarkt.es
+059	P	JYSK	https://jysk.es
+060	P	Kiabi	https://kiabi.es
+061	P	Primark	https://primark.com
+062	P	H&M	https://hm.com
+063	P	Inditex	https://inditex.com
+064	P	Tendam	https://tendam.es
+065	P	Mango	https://mango.com
+066	P	New Yorker	https://newyorker.de
+067	P	Inside	https://inside-shops.com
+068	P	Bestseller (Jack & Jones)	https://bestseller.com
+069	P	Calzedonia / Oniverse	https://oniverse.it
+070	P	Tous	https://tous.com
+071	P	Pandora	https://pandora.net
+072	P	Bijou Brigitte	https://bijou-brigitte.com
+073	P	Parfois	https://parfois.com
+074	P	Misako	https://misako.com
+075	P	Arenal	https://arenal.com
+076	P	Druni	https://druni.es
+077	P	Douglas	https://douglas.es
+078	P	Primor	https://primor.eu
+079	P	Casa del Libro	https://casadellibro.com
+080	P	CeX	https://es.webuy.com
+081	P	GAME	https://game.es
+082	P	Sprinter	https://sprintersports.com
+083	P	Décimas	https://decimas.com
+084	P	JD Sports	https://jdsports.es
+085	P	Deichmann	https://deichmann.com
+086	P	Merkal	https://merkal.com
+087	P	Tiendanimal	https://tiendanimal.es
+088	P	Kiwoko	https://kiwoko.com
+089	P	Crazypet	https://crazypet.es
+090	P	Belros	https://belros.com
+091	P	ALE-HOP	https://ale-hop.org
+092	P	Flying Tiger Copenhagen	https://flyingtiger.com
+093	P	TEDi	https://tedi.com
+094	P	Norauto	https://norauto.es
+095	P	Feu Vert	https://feuvert.es
+096	P	Midas	https://midas.es
+097	P	Alain Afflelou	https://afflelou.es
+098	P	General Optica	https://generaloptica.es
+099	P	Multiópticas	https://multiopticas.com
+100	P	Opticalia	https://opticalia.com
+101	P	Amplifon / GAES	https://amplifon.com
+102	P	Audika	https://audika.es
+103	P	Carglass	https://carglass.es
+104	P	Paradores	https://paradores.es
+105	P	NH / Minor Hotels	https://minorhotels.com
+106	P	Barceló Hotel Group	https://barcelo.com
+107	P	Eurostars Hotel Company	https://eurostarshotels.com
+108	P	AC Hotels / Marriott	https://marriott.com
+109	P	Silken Hoteles	https://hoteles-silken.com
+110	P	Sercotel	https://sercotelhoteles.com
+111	P	McDonald’s	https://mcdonalds.es
+112	P	Burger King	https://burgerking.es
+113	P	KFC	https://kfc.es
+114	P	Telepizza	https://telepizza.es
+115	P	Domino’s Pizza	https://dominospizza.es
+116	P	Restalia (100 Montaditos)	https://gruporestalia.com
+117	P	VIPS / Ginos (Alsea)	https://alsea.es
+118	P	Foster’s Hollywood	https://fostershollywood.es
+119	P	La Tagliatella	https://latagliatella.es
+120	P	Yelmo Cines	https://yelmocines.es
+121	P	Viajes El Corte Inglés	https://viajeselcorteingles.es
+122	P	Halcón Viajes (Ávoris)	https://avoristravel.com
+123	P	B travel	https://btravel.com
+124	V	Renfe	https://empleo.renfe.com
+125	P	Adif	https://adif.es
+126	P	ALSA	https://alsa.es
+127	P	Correos	https://correos.es
+128	P	Correos Express	https://correosexpress.com
+129	P	SEUR	https://seur.com
+130	P	MRW	https://mrw.es
+131	P	DHL	https://dhl.com
+132	P	GLS	https://gls-spain.es
+133	P	Nacex	https://nacex.es
+134	P	UPS	https://ups.com
+135	P	Coca-Cola Europacific Partners	https://cocacolaep.com
+136	P	Repsol	https://repsol.com
+137	P	Moeve	https://moeveglobal.com
+138	P	Iberdrola	https://iberdrola.com
+139	P	Naturgy	https://naturgy.com
+140	P	Redexis	https://redexis.es
+141	P	Aena	https://aena.es
+142	P	Europcar	https://europcar.es
+143	P	Enterprise Mobility	https://enterprise.es
+144	P	Grupo Resnova	https://gruporesnova.com
+145	P	Leomotor	https://leomotor.net
+146	P	Paso Honroso	https://pasohonroso.com
+147	P	HM Hospitales	https://hmhospitales.com
+148	P	Hospital San Juan de Dios	https://sjd.es
+149	P	ASISA	https://asisa.es
+150	P	Sanitas	https://sanitas.es
+151	P	Adeslas	https://segurcaixaadeslas.es
+152	P	Quirónprevención	https://quironprevencion.com
+153	P	Vitaldent	https://vitaldent.com
+154	V	DomusVi	https://trabajaconnosotros.domusvi.es
+155	P	emeis	https://emeis.es
+156	P	Clece	https://clece.es
+157	P	ILUNION	https://ilunion.com
+158	P	Prosegur	https://prosegur.es
+159	V	Securitas	https://jobs.securitas.es
+160	P	ISS	https://issworld.com
+161	P	Samsic	https://samsic.es
+162	P	Eulen	https://eulen.com
+163	P	Serveo	https://serveo.com
+164	P	Acciona	https://acciona.com
+165	P	FCC	https://fcc.es
+166	P	Urbaser	https://urbaser.com
+167	P	Valoriza	https://valoriza-servicios.com
+168	P	Veolia	https://veolia.es
+169	P	Tragsa	https://tragsa.es
+170	P	Adecco	https://adecco.com
+171	P	Randstad	https://randstad.es
+172	P	Manpower	https://manpower.es
+173	P	Eurofirms	https://eurofirms.com
+174	P	Grupo Crit	https://grupo-crit.com
+175	P	IMAN Temporing	https://imancorp.es
+176	P	Synergie	https://synergie.es
+177	P	CaixaBank	https://caixabank.com
+178	P	Banco Santander	https://santander.com
+179	P	BBVA	https://bbva.com
+180	P	Banco Sabadell	https://bancsabadell.com
+181	P	Unicaja	https://unicajabanco.es
+182	P	Bankinter	https://bankinter.com
+183	P	Abanca	https://abanca.com
+184	P	Caja Rural de Zamora	https://cajaruraldigital.com
+185	P	Mapfre	https://mapfre.com
+186	P	AXA	https://axa.es
+187	P	Allianz	https://allianz.es
+188	P	Generali	https://generali.es
+189	P	Santalucía	https://santalucia.es
+190	P	Occident	https://occident.com
+191	P	Mutua Universal	https://mutuauniversal.net
+192	P	Fremap	https://fremap.es
+193	P	Ibermutua	https://ibermutua.es
+194	P	SGS	https://sgs.com
+195	P	Bureau Veritas	https://bureauveritas.es
+196	P	Applus+	https://applus.com
+197	P	Otis	https://otis.com
+198	P	Schindler	https://schindler.es
+199	P	TK Elevator	https://tkelevator.com
+200	P	Orona	https://orona-group.com

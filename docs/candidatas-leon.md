@@ -4,6 +4,8 @@ Estado a 2026-12-16. **Nada de esto está verificado con `npm run check`**: el s
 
 Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultados de búsqueda), `sin URL` (hay que buscarla).
 
+Las 200 empresas del PDF de David están en `docs/empresas-leon.tsv`; `npm run --silent discover -- docs/empresas-leon.tsv` busca la página de empleo de cada una.
+
 ## Organismos y agencias de colocación
 
 | Fuente | URL | Estado | Anillo | Conector esperado |
