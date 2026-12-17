@@ -15,6 +15,10 @@ export default {
     console.log(`Accesible:      ${report.reachable ? 'sí' : `no${report.error ? ` (${report.error})` : ''}`}`);
     console.log(`Ofertas JSON-LD: ${report.jsonLdPostings}`);
     console.log(`ATS detectado:  ${report.ats.join(', ') || 'ninguno'}`);
+    for (const c of report.selectors) {
+      console.log(`Selector item:  ${c.selector}  (${c.count} bloques, ${c.matches} coincidencias en la página)`);
+      for (const sample of c.samples) console.log(`   · ${sample.text} -> ${sample.url}`);
+    }
     console.log(`Veredicto:      ${report.verdict}`);
     return report.reachable ? 0 : 1;
   },

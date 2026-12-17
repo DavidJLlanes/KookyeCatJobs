@@ -88,6 +88,10 @@ test/          tests + fixtures
   - Descartado: JobSpy (LinkedIn/Indeed/Glassdoor/ZipRecruiter con proxies para evitar bloqueos; JobFunnel está archivado desde dic. 2025).
   - Sin web real todavía que use `html-selectors`: falta sondear Ayuntamiento de León, ULE y Diputación desde el VPS.
 
+- **2026-12-17 · Sondeo de webs públicas de León y `check` con sugerencia de selectores** — Páginas vistas en el VPS: Ayuntamiento de León (solo Transparencia/OEP y formularios en PDF, **no hay listado de convocatorias abiertas**; las vivas estarán en su sede electrónica), ULE (`/convocatorias-ptgas-pdi`, `/personal/pas/bolsas-de-trabajo`: sin JSON-LD ni PDFs; el listado no se ve con un grep simple) y Diputación (`/anuncios-y-convocatorias/empleo/...`: 281 `<li>` y nada reconocible). Ninguna con JSON-LD.
+  - `npm run check -- <url>` ahora detecta bloques HTML repetidos y propone el selector `item` con ejemplos (`src/discovery/suggest-selectors.js`, ignora nav/header/footer, mínimo 3 bloques con enlaces distintos). Si no hay ninguno, el veredicto avisa de que quizá se cargue con JavaScript (caso de Scrapling). 83 tests en verde.
+  - Pendiente: ejecutar `check` en el VPS sobre ULE y Diputación y, según salga, configurar `html-selectors`.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
