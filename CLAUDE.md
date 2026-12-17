@@ -97,6 +97,9 @@ test/          tests + fixtures
 
 - **2026-12-17 · Diputación aparcada y nuevas pistas** — La página `convocatorias-de-empleo-urgente-y-temporal` de la Diputación es un registro de novedades (líneas "fecha: Publicación BOP. Plazo de solicitudes del … al …"), sin enlace por oferta y con los plazos vistos ya cerrados → no se configura. Búsqueda de pistas: casi todo son agregadores; la más prometedora es **FGULEM** (agencia de colocación de la ULE y la Cámara; ofertas de empresas privadas de León; dominio `fgulem.es`). También: CEMFE (sin URL), bolsas de los ayuntamientos del alfoz (San Andrés, Villaquilambre, Valverde, Santovenia) y la Feria de Empleo de la Cámara. Pendiente: sondear `fgulem.es` desde el VPS.
 
+- **2026-12-17 · Fuente FGULEM** — `check` en el VPS: `www.fgulem.es/ofertasempleo.aspx` (robots permitido, 8 fichas `div.card-body` con enlace a `ofertaempleo.aspx?id=N`). Fuente `fgulem` activada con `html-selectors` (`item: div.card-body`, `title: h4.card-title`; prioridad 2, empresa genérica "Empresa vía FGULEM"). `empleo.aspx` y `practicas.aspx` descartadas (prácticas/becas, no empleo).
+  - Límites conocidos: la empresa real solo aparece dentro del título (p. ej. "Hospital veterinario Bierzoo"); el listado no da municipio, así que se asume León y puede colarse alguna oferta del Bierzo; no se ha mirado si hay paginación. Mejora posible: leer la ficha de detalle (empresa, municipio, fecha).
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -109,7 +112,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: FGULEM (sondear `fgulem.es`), ayuntamientos del alfoz, URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: revisar FGULEM tras la primera ejecución (empresa/municipio), ayuntamientos del alfoz, URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)

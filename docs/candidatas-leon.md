@@ -12,7 +12,7 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 | Junta CyL · convocatorias de empleo público | https://datosabiertos.jcyl.es/web/jcyl/risp/es/sector-publico/convocatoriaspublicas/1284165772128.json | **activa** | 6 | conector `jcyl-convocatorias`; solo la Junta; 3 abiertas de León el 2026-12-16 |
 | Universidad de León · convocatorias PTGAS/PDI | https://www.unileon.es/convocatorias-ptgas-pdi | **activa** (a verificar) | 3 | `html-selectors`, `item: div.views-field.views-field-title`; 20 por página; sin fechas ni paginación. `/personal/pas/bolsas-de-trabajo` descartada (resoluciones y reglamentos, no ofertas) |
 | Diputación de León · empleo | https://www.dipuleon.es/anuncios-y-convocatorias/empleo/ | **aparcada** | – | la página es un registro de novedades por convocatoria (texto con fecha, sin enlace por oferta) y los plazos vistos ya han cerrado; revisar si aparece una con plazo abierto |
-| FGULEM (agencia de colocación ULE + Cámara de Comercio) | https://fgulem.es (dominio por confirmar) | **por sondear** | – | publica ofertas de empresas privadas de León; hay que localizar su página de ofertas |
+| FGULEM (agencia de colocación ULE + Cámara de Comercio) | https://www.fgulem.es/ofertasempleo.aspx | **activada** (`fgulem`) | html-selectors | ofertas de empresas privadas de León; sin municipio ni empresa en el listado |
 | CEMFE (San Andrés del Rabanedo) | `cemfe.org` da 404 | **sin URL** | – | buscar la web actual |
 | Ayuntamientos del alfoz (San Andrés, Villaquilambre, Valverde, Santovenia) | – | **por buscar** | – | gestionan bolsas de empleo; convocatorias también en BOE/BOP |
 | FGULEM (Universidad de León) | sin URL (empleo@fgulem.es) | sin URL | 0 | por descubrir |

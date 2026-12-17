@@ -58,6 +58,20 @@
       }
     },
     {
+      "id": "fgulem",
+      "name": "FGULEM · Ofertas de empleo (empresas de León)",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 2,
+      "company": "Empresa vía FGULEM",
+      "defaultLocation": "León",
+      "url": "https://www.fgulem.es/ofertasempleo.aspx",
+      "options": {
+        "item": "div.card-body",
+        "title": "h4.card-title"
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",
