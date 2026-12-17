@@ -102,6 +102,8 @@ test/          tests + fixtures
   - Sin paginación (las 8 son todas). **Fallo detectado**: el listado no da empresa ni municipio y se asumía León, pero la ficha `ofertaempleo.aspx?id=N` trae `<li><strong>Empresa:</strong> …` y `Ubicación: Ponferrada (León)` → una oferta de Ponferrada salía como León.
   - Solución: `html-selectors` admite `options.detail` (`{company:"Empresa:", location:"Ubicación:"}`): abre cada ficha (tope 50 por ejecución, fallo de ficha = se conserva el listado) con `src/connectors/html-selectors/detail.js`; a la ubicación se le quita el "(León)" final. 86 tests. **Verificado en el VPS (2026-12-17)**: 8 encontradas, 2 actualizadas, 6 descartadas (fuera del área); quedan 2 de León. Las 6 antiguas siguen publicadas hasta caducar (3 ejecuciones sin verlas). La web publica 197 ofertas de 7 empresas.
 
+- **2026-12-17 · Ayuntamientos del alfoz: pistas** — Búsqueda: las convocatorias de San Andrés, Villaquilambre y Valverde de la Virgen salen en el **BOE** (sección II.B "Oposiciones y concursos", administración local, plazo de 20 días hábiles desde su publicación) y en el BOP; sus webs usan sede electrónica (`sedeelectronica.villaquilambre.es`, `aytovalverdedelavirgen.sedelectronica.es`; San Andrés sin URL confirmada). Idea más rentable que tres webs: un conector `boe-sumario` con la API abierta del BOE (`https://www.boe.es/datosabiertos/api/boe/sumario/AAAAMMDD`, sin clave) que filtre ayuntamientos y entidades de León (también Ayuntamiento de León, Diputación, ULE). **Sin verificar** (el sandbox no llega al BOE): falta probar formato y robots desde el VPS.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
