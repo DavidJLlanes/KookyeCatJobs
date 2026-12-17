@@ -122,6 +122,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Wacker León (ex ADL BioPharma) y PCI Pharma** — Búsqueda de portales propios de grandes empleadores de León (el resto de resultados eran agregadores). **Wacker** (`jobs.wacker.com`, SuccessFactors, ~350 empleados en León): robots permite `/search/` (veta `/services/`, `/applybutton/`…); el sitemap trae unas 100 ofertas globales y **solo 1 de León** (las URLs llevan la ciudad: `/job/Le%C3%B3n-…`); el listado `/search/` no trae ofertas en el HTML (JavaScript) → **descartada por pocas ofertas**. **PCI Pharma Services** (`www.pci.com/careers`): HTTP 429 (limitación de ritmo) → pendiente, sin insistir; publica en su web propia, y `dejobs.org` es un espejo de terceros que no se usa. Sacyl/CAULE publica bolsas como convocatorias (PDF), no ofertas → aparcado. Pista nueva: ETT con ofertas locales (Eurofirms, Randstad, Adecco, Manpower, Gi Group).
 
+- **2026-12-17 · ETT sondeadas** — `check` en el VPS. **Eurofirms**: robots.txt lo prohíbe → no se toca. **Adecco** (`/ofertas-de-trabajo/leon`): sin listado en el HTML (JavaScript). **Randstad** (`/candidatos/ofertas-empleo/p-leon/`): devuelve la plantilla genérica (enlaces a Madrid y Barcelona), sin fichas de León → descartadas. Manpower y Gi Group sin sondear. Conclusión de la tanda: las webs de empresa y ETT aportan poco en León; el volumen está en agregadores (descartados) y en organismos públicos (ya cubiertos).
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -134,7 +136,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); decidir si montar Scrapling (DomusVi, Oblanca: JavaScript); URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); decidir si montar Scrapling (DomusVi, Oblanca, Adecco: JavaScript); revisar la calidad de los datos publicados; URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
