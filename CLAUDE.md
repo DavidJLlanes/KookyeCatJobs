@@ -118,6 +118,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Syva: diagnóstico** — `curl` en el VPS a `syva.epreselec.com` (`/`, `/robots.txt`, `/sitemap.xml`): las tres rutas devuelven HTTP 405 con el mismo HTML de 13580 bytes, detrás de CloudFront. El cuerpo es una página "Pardon Our Interruption" con CAPTCHA de Geetest (`gt.js`): **muro antibot, no un fallo del cliente**. Decisión: no se evade (ni CAPTCHA, ni disfraz de navegador). Vías limpias: pedir a Syva autorización para `KookyeCatJobsBot` o un feed de ofertas; mientras tanto, entrada manual si David quiere. Fuente no configurada.
 
+- **2026-12-17 · Renfe, DomusVi y Securitas sondeadas** — `check` en el VPS. **Renfe** (`empleo.renfe.com`, SAP SuccessFactors): el listado `/search/` sí viene en el HTML (`li.job-tile`, `a.jobTitle-link`), pero hay solo 3 ofertas en toda España y 1 en el sitemap (Madrid); con el filtro de León no sale nada → **descartada por falta de ofertas** (reabrir si publican en León; el sitemap lleva la ciudad en la URL `/job/<Ciudad>-…`). **DomusVi** (`trabajaconnosotros.domusvi.es`): sin JSON-LD ni listado en el HTML (¿JavaScript?) → candidata a Scrapling. **Securitas** (`jobs.securitas.es`): HTTP 403 → bloqueo, no se evade, descartada.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -130,7 +132,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); sondear Renfe, DomusVi y Securitas con `check`; URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); decidir si montar Scrapling (DomusVi, Oblanca: JavaScript); URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
