@@ -89,3 +89,11 @@ test('extractPage: `exclude` descarta títulos que no son ofertas', () => {
   const { raws } = extractPage(html, 'https://x.test/', { item: 'li', exclude: 'premio|expo' });
   assert.deepEqual(raws.map((r) => r.title), ['Técnico de Sistemas']);
 });
+
+test('detail.deadline: descarta ofertas con plazo vencido (etiqueta y valor en elementos hermanos)', async () => {
+  const ficha = read('ficha-plazo.html');
+  const http = { getText: async (url) => (url.endsWith('/listado') ? '<a class="o" href="/f/1">Plaza</a>' : ficha) };
+  const source = { url: 'https://web.example/listado', options: { item: 'a.o', detail: { deadline: 'Fecha fin de presentación de instancias' } } };
+  assert.equal((await connector.collect(source, { http, clock: () => new Date('2026-12-17T10:00:00Z') })).length, 0);
+  assert.equal((await connector.collect(source, { http, clock: () => new Date('2026-12-16T10:00:00Z') })).length, 1);
+});

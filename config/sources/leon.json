@@ -54,7 +54,8 @@
       "defaultLocation": "León",
       "url": "https://www.unileon.es/convocatorias-ptgas-pdi",
       "options": {
-        "item": "div.views-field.views-field-title"
+        "item": "div.views-field.views-field-title",
+        "detail": { "deadline": "Fecha fin de presentación de instancias" }
       }
     },
     {

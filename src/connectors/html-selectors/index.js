@@ -15,14 +15,15 @@ const HARD_MAX_PAGES = 10; // tope de cortesía: nunca más de 10 páginas por e
  *   exclude   expresión regular (sin distinguir mayúsculas): descarta los items cuyo título la cumpla
  *   next      selector del enlace "página siguiente" (paginación)
  *   maxPages  páginas a recorrer, por defecto 1 (máximo 10)
- *   detail    { company: "Empresa:", location: "Ubicación:" }: abre cada ficha (máx. 50) y lee esos
- *             pares "<strong>Etiqueta:</strong> valor"; de la ubicación se quita "(León)" final
+ *   detail    { company: "Empresa:", location: "Ubicación:", deadline: "Fecha fin…" }: abre cada ficha
+ *             (máx. 50) y lee esos pares etiqueta/valor; de la ubicación se quita "(León)" final;
+ *             con `deadline` se descartan las ofertas cuyo plazo ya pasó
  * La empresa y la ubicación de reserva salen de `source.company` y `source.defaultLocation`.
  */
 export default {
   type: 'html-selectors',
 
-  async collect(source, { http }) {
+  async collect(source, { http, clock = () => new Date() }) {
     const sel = source.options ?? {};
     if (!sel.item) throw new Error('html-selectors necesita options.item (selector CSS de cada oferta)');
     const maxPages = Math.min(sel.maxPages ?? DEFAULT_MAX_PAGES, HARD_MAX_PAGES);
@@ -36,6 +37,6 @@ export default {
       raws.push(...result.raws);
       url = result.nextUrl;
     }
-    return sel.detail ? enrichFromDetails(raws, sel.detail, http) : raws;
+    return sel.detail ? enrichFromDetails(raws, sel.detail, http, clock().toISOString().slice(0, 10)) : raws;
   },
 };
