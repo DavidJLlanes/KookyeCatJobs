@@ -68,7 +68,8 @@
       "url": "https://www.fgulem.es/ofertasempleo.aspx",
       "options": {
         "item": "div.card-body",
-        "title": "h4.card-title"
+        "title": "h4.card-title",
+        "detail": { "company": "Empresa:", "location": "Ubicación:" }
       }
     },
     {

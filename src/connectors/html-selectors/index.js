@@ -1,4 +1,5 @@
 import { extractPage } from './extract.js';
+import { enrichFromDetails } from './detail.js';
 
 const DEFAULT_MAX_PAGES = 1;
 const HARD_MAX_PAGES = 10; // tope de cortesía: nunca más de 10 páginas por ejecución
@@ -13,6 +14,8 @@ const HARD_MAX_PAGES = 10; // tope de cortesía: nunca más de 10 páginas por e
  *   company, location, date   selectores opcionales dentro del item (date admite <time datetime>)
  *   next      selector del enlace "página siguiente" (paginación)
  *   maxPages  páginas a recorrer, por defecto 1 (máximo 10)
+ *   detail    { company: "Empresa:", location: "Ubicación:" }: abre cada ficha (máx. 50) y lee esos
+ *             pares "<strong>Etiqueta:</strong> valor"; de la ubicación se quita "(León)" final
  * La empresa y la ubicación de reserva salen de `source.company` y `source.defaultLocation`.
  */
 export default {
@@ -32,6 +35,6 @@ export default {
       raws.push(...result.raws);
       url = result.nextUrl;
     }
-    return raws;
+    return sel.detail ? enrichFromDetails(raws, sel.detail, http) : raws;
   },
 };

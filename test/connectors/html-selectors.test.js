@@ -63,3 +63,23 @@ test('collect: por defecto lee una sola página, con tope duro de 10', async () 
 test('collect: exige options.item', async () => {
   await assert.rejects(connector.collect({ url: URL1, options: {} }, { http: { getText: async () => '' } }), /options\.item/);
 });
+
+test('detail: lee empresa y ubicación de la ficha y quita la provincia entre paréntesis', async () => {
+  const ficha = read('ficha-etiquetas.html');
+  const http = { getText: async (url) => (url.endsWith('/listado') ? '<a class="o" href="/f/1">Veterinario/a</a>' : ficha) };
+  const source = {
+    url: 'https://web.example/listado',
+    options: { item: 'a.o', detail: { company: 'Empresa:', location: 'Ubicación:' } },
+  };
+  const [raw] = await connector.collect(source, { http });
+  assert.equal(raw.company, 'Unavets Corp, S.L.U.');
+  assert.equal(raw.locationText, 'Ponferrada');
+});
+
+test('detail: si la ficha falla se conserva lo del listado', async () => {
+  const http = { getText: async (url) => { if (url.endsWith('/listado')) return '<a class="o" href="/f/1">Camarero/a</a>'; throw new Error('404'); } };
+  const source = { url: 'https://web.example/listado', options: { item: 'a.o', detail: { company: 'Empresa:' } } };
+  const [raw] = await connector.collect(source, { http });
+  assert.equal(raw.title, 'Camarero/a');
+  assert.equal(raw.company, '');
+});

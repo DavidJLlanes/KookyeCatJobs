@@ -99,7 +99,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Fuente FGULEM** — `check` en el VPS: `www.fgulem.es/ofertasempleo.aspx` (robots permitido, 8 fichas `div.card-body` con enlace a `ofertaempleo.aspx?id=N`). Fuente `fgulem` activada con `html-selectors` (`item: div.card-body`, `title: h4.card-title`; prioridad 2, empresa genérica "Empresa vía FGULEM"). `empleo.aspx` y `practicas.aspx` descartadas (prácticas/becas, no empleo).
   - **Verificado en el VPS (2026-12-17)**: 8 encontradas, 8 nuevas, 0 descartadas; la web publica 196 ofertas de 5 fuentes.
-  - Límites conocidos: la empresa real solo aparece dentro del título (p. ej. "Hospital veterinario Bierzoo"); el listado no da municipio, así que se asume León y puede colarse alguna oferta del Bierzo; no se ha mirado si hay paginación. Mejora posible: leer la ficha de detalle (empresa, municipio, fecha).
+  - Sin paginación (las 8 son todas). **Fallo detectado**: el listado no da empresa ni municipio y se asumía León, pero la ficha `ofertaempleo.aspx?id=N` trae `<li><strong>Empresa:</strong> …` y `Ubicación: Ponferrada (León)` → una oferta de Ponferrada salía como León.
+  - Solución: `html-selectors` admite `options.detail` (`{company:"Empresa:", location:"Ubicación:"}`): abre cada ficha (tope 50 por ejecución, fallo de ficha = se conserva el listado) con `src/connectors/html-selectors/detail.js`; a la ubicación se le quita el "(León)" final. 86 tests. **Pendiente de verificar en el VPS**: que la de Ponferrada se descarte.
 
 ## Decisiones tomadas
 
