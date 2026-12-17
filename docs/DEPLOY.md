@@ -53,3 +53,7 @@ cd /opt/kookyecatjobs && git pull && npm ci --omit=dev && npm test && ./scripts/
 ## Copia de seguridad
 
 Lo único valioso que no está en git es `var/jobs.db` (el historial de ofertas). Las ofertas se regeneran solas desde las fuentes, así que perderla no es grave, pero conviene incluir `var/` en tus copias.
+
+## PWA (instalable en el móvil)
+
+La web incluye `manifest.webmanifest`, `sw.js` e iconos (`web/icons/`). Requiere HTTPS (ya lo tiene `djl.com.es`). Tras `./scripts/publish.sh`, en el móvil: Android/Chrome → menú ⋮ → *Instalar app*; iPhone/Safari → Compartir → *Añadir a pantalla de inicio*. Si se cambia el icono, regenerar con `scripts/make-icons.sh` y subir `VERSION` en `web/sw.js`. En nginx, `deploy/nginx/jobs.conf` evita que `sw.js` quede en caché.

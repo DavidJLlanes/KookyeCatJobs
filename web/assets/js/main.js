@@ -1,6 +1,7 @@
 import { CITY_SLUG } from './config.js';
 import { loadCityData } from './data/load.js';
 import { startApp } from './app/controller.js';
+import { registerServiceWorker } from './pwa/register.js';
 
 async function main() {
   try {
@@ -13,3 +14,4 @@ async function main() {
 }
 
 main();
+registerServiceWorker();

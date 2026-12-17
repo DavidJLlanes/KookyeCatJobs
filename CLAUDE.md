@@ -151,6 +151,11 @@ test/          tests + fixtures
 
 - **2026-12-17 · Nacex descartada** — Reintentada con `discover`: `/irContactenosBolsaTrabajo.do` es solo el formulario de CV; los 43 bloques "SELECTORES" eran el menú ("Localizador de franquicias", "¿Quiénes somos?"). Sin ofertas → falso positivo. Con esto quedan cerradas las 33 SIN-WEB (29 antibot 403, Nacex sin ofertas, SoftwareONE 429 y Restalia 503 transitorios).
 
+- **2026-12-17 · PWA con icono propio** — La web se puede instalar en el móvil (Android: "Instalar app"; iPhone: Compartir → "Añadir a pantalla de inicio") y abre a pantalla completa.
+  - `web/manifest.webmanifest` (`standalone`, rutas relativas porque vive en `/jobs/`), icono propio (gato voxel azul con sombra cian, como el logo) en `web/icons/`: `icon.svg`, `icon-maskable.svg` y los PNG 192/512/maskable/apple-touch. Los PNG van en el repo; se regeneran con `scripts/make-icons.sh` (necesita `rsvg-convert`, solo en desarrollo).
+  - `web/sw.js` (sin dependencias ni cookies): datos `*.json` red primero con copia de respaldo; resto stale-while-revalidate; para invalidar todo, subir `VERSION`. Registro en `web/assets/js/pwa/register.js` (llamado desde `main.js`).
+  - `deploy/nginx/jobs.conf`: `sw.js` y el manifest con `Cache-Control: no-cache`. Test `test/web/pwa.test.js`; 117 tests. **Sin probar en el móvil**: falta `publish.sh` en el VPS e instalarla desde Chrome/Safari.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -181,4 +186,5 @@ test/          tests + fixtures
 - [ ] Tipografías Kookye Cat (JetBrains Mono + Archivo) autoalojadas.
 - [ ] `web/`: `CITY_SLUG` fijo en `config.js`; al añadir una 2.ª ciudad, leerlo de la ruta (`/jobs/<ciudad>/`).
 - [ ] Codificación: el cliente HTTP asume UTF-8; si alguna web usa ISO-8859-1 habrá que leer el charset.
+- [ ] Notificaciones push de ofertas nuevas (la PWA ya está lista; necesitaría servidor de push y permiso del usuario).
 - [ ] Alerta si una fuente lleva N ejecuciones en `error`/`empty` (hoy solo se ve con `npm run status`).
