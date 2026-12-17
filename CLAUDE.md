@@ -120,6 +120,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Renfe, DomusVi y Securitas sondeadas** — `check` en el VPS. **Renfe** (`empleo.renfe.com`, SAP SuccessFactors): el listado `/search/` sí viene en el HTML (`li.job-tile`, `a.jobTitle-link`), pero hay solo 3 ofertas en toda España y 1 en el sitemap (Madrid); con el filtro de León no sale nada → **descartada por falta de ofertas** (reabrir si publican en León; el sitemap lleva la ciudad en la URL `/job/<Ciudad>-…`). **DomusVi** (`trabajaconnosotros.domusvi.es`): sin JSON-LD ni listado en el HTML (¿JavaScript?) → candidata a Scrapling. **Securitas** (`jobs.securitas.es`): HTTP 403 → bloqueo, no se evade, descartada.
 
+- **2026-12-17 · Wacker León (ex ADL BioPharma) y PCI Pharma** — Búsqueda de portales propios de grandes empleadores de León (el resto de resultados eran agregadores). **Wacker** (`jobs.wacker.com`, SuccessFactors, ~350 empleados en León): robots permite `/search/` (veta `/services/`, `/applybutton/`…); el sitemap trae unas 100 ofertas globales y **solo 1 de León** (las URLs llevan la ciudad: `/job/Le%C3%B3n-…`); el listado `/search/` no trae ofertas en el HTML (JavaScript) → **descartada por pocas ofertas**. **PCI Pharma Services** (`www.pci.com/careers`): HTTP 429 (limitación de ritmo) → pendiente, sin insistir; publica en su web propia, y `dejobs.org` es un espejo de terceros que no se usa. Sacyl/CAULE publica bolsas como convocatorias (PDF), no ofertas → aparcado. Pista nueva: ETT con ofertas locales (Eurofirms, Randstad, Adecco, Manpower, Gi Group).
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
