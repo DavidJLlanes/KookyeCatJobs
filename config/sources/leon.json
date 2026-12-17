@@ -73,6 +73,15 @@
       }
     },
     {
+      "id": "boe-convocatorias",
+      "name": "BOE · Convocatorias de entidades locales de León",
+      "type": "boe-sumario",
+      "enabled": true,
+      "priority": 6,
+      "url": "https://www.boe.es/datosabiertos/api/boe/sumario/",
+      "options": { "provinces": ["León"], "days": 28 }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",

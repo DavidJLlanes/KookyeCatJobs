@@ -14,7 +14,7 @@ Leyenda de estado: `leída` (abierta por Claude), `vista` (URL vista en resultad
 | Diputación de León · empleo | https://www.dipuleon.es/anuncios-y-convocatorias/empleo/ | **aparcada** | – | la página es un registro de novedades por convocatoria (texto con fecha, sin enlace por oferta) y los plazos vistos ya han cerrado; revisar si aparece una con plazo abierto |
 | FGULEM (agencia de colocación ULE + Cámara de Comercio) | https://www.fgulem.es/ofertasempleo.aspx | **activada** (`fgulem`) | html-selectors | ofertas de empresas privadas; empresa y municipio salen de la ficha (`detail`) |
 | CEMFE (San Andrés del Rabanedo) | `cemfe.org` da 404 | **sin URL** | – | buscar la web actual |
-| Ayuntamientos del alfoz (San Andrés, Villaquilambre, Valverde, Santovenia) | – | **por buscar** | – | gestionan bolsas de empleo; convocatorias también en BOE/BOP |
+| Ayuntamientos del alfoz (San Andrés, Villaquilambre, Valverde, Santovenia) | – | **cubiertos por `boe-convocatorias`** | boe-sumario | la sede de Villaquilambre prohíbe el rastreo | gestionan bolsas de empleo; convocatorias también en BOE/BOP |
 | FGULEM (Universidad de León) | sin URL (empleo@fgulem.es) | sin URL | 0 | por descubrir |
 | ECyL (Junta de Castilla y León) | https://empleo.jcyl.es/web/es/empleo-castilla-leon.html | vista | toda la provincia | probablemente específico (buscador propio) |
 | ECyL, oficina virtual | https://empleocastillayleon.jcyl.es/ | vista | toda la provincia | probablemente específico |

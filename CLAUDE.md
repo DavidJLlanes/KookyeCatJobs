@@ -104,6 +104,11 @@ test/          tests + fixtures
 
 - **2026-12-17 · Ayuntamientos del alfoz: pistas** — Búsqueda: las convocatorias de San Andrés, Villaquilambre y Valverde de la Virgen salen en el **BOE** (sección II.B "Oposiciones y concursos", administración local, plazo de 20 días hábiles desde su publicación) y en el BOP; sus webs usan sede electrónica (`sedeelectronica.villaquilambre.es`, `aytovalverdedelavirgen.sedelectronica.es`; San Andrés sin URL confirmada). Idea más rentable que tres webs: un conector `boe-sumario` con la API abierta del BOE (`https://www.boe.es/datosabiertos/api/boe/sumario/AAAAMMDD`, sin clave) que filtre ayuntamientos y entidades de León (también Ayuntamiento de León, Diputación, ULE). **Sin verificar** (el sandbox no llega al BOE): falta probar formato y robots desde el VPS.
 
+- **2026-12-17 · Conector `boe-sumario` (BOE)** — Sondeo en el VPS: la API del BOE responde JSON con `Accept: application/json` (`data.sumario.diario[].seccion[].departamento[].epigrafe[].item`). `sedeelectronica.villaquilambre.es` **prohíbe el rastreo por robots.txt** (no se toca); `www.villaquilambre.es` es un blog de noticias; la sede de Valverde de la Virgen dio timeout.
+  - `src/connectors/boe-sumario/` (`index.js` + `parse-sumario.js`): lee los últimos `days` (28) sumarios, salta domingos, ignora 404, y de la sección 2B · "Administración Local" conserva las convocatorias de entidades cuya provincia está en `options.provinces` (entre paréntesis en el título, o el propio municipio si es "Ayuntamiento de León"). Empresa = entidad, ubicación = municipio, enlace al texto del BOE. Fuente `boe-convocatorias` activada (prioridad 6).
+  - `http.getText(url, { accept })` admite ahora un `Accept` propio (el cliente enviaba `text/html` primero).
+  - Límites: el título del BOE dice solo "varias plazas" (los puestos están dentro del texto; mejora posible: leer `txt.php?id=`); no cubre Diputación/universidades si no llevan "(León)"; no hay fecha de cierre (se muestra la nota de 20 días hábiles); 28 peticiones por ejecución. 92 tests. **Pendiente de verificar en el VPS** (robots.txt de boe.es sobre `/datosabiertos/` incluido).
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -116,7 +121,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: revisar FGULEM tras la primera ejecución (empresa/municipio), ayuntamientos del alfoz, URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: verificar `boe-convocatorias` en el VPS (sustituye a los ayuntamientos del alfoz), leer el texto del BOE para sacar los puestos, URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)

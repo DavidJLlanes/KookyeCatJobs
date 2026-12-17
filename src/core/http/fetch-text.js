@@ -1,5 +1,6 @@
 import { HttpError } from './errors.js';
 
+const DEFAULT_ACCEPT = 'text/html,application/json;q=0.9,*/*;q=0.5';
 const TEXT_TYPES = /^(text\/|application\/(json|ld\+json|xml|xhtml\+xml|rss\+xml|atom\+xml))/i;
 
 async function readLimited(response, maxBytes, url) {
@@ -20,11 +21,11 @@ async function readLimited(response, maxBytes, url) {
 }
 
 /** Una petición GET de texto con timeout, límite de tamaño y control del tipo de contenido. */
-export async function fetchText(url, { userAgent, timeoutMs, maxBytes, fetchImpl = fetch }) {
+export async function fetchText(url, { userAgent, timeoutMs, maxBytes, fetchImpl = fetch, accept = DEFAULT_ACCEPT }) {
   const response = await fetchImpl(url, {
     redirect: 'follow',
     signal: AbortSignal.timeout(timeoutMs),
-    headers: { 'user-agent': userAgent, accept: 'text/html,application/json;q=0.9,*/*;q=0.5', 'accept-language': 'es-ES,es;q=0.9' },
+    headers: { 'user-agent': userAgent, accept, 'accept-language': 'es-ES,es;q=0.9' },
   });
   if (!response.ok) {
     throw new HttpError(`HTTP ${response.status} en ${url}`, { status: response.status, url });

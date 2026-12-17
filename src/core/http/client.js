@@ -22,18 +22,18 @@ export function createHttpClient({
 }) {
   const options = { userAgent, timeoutMs, maxBytes, fetchImpl };
 
-  async function throttled(url) {
+  async function throttled(url, accept) {
     await throttle.wait(new URL(url).host);
-    return fetchText(url, options);
+    return fetchText(url, accept ? { ...options, accept } : options);
   }
 
   const robots = new RobotsCache({ userAgent, loadText: async (url) => (await throttled(url)).text });
 
-  async function get(url) {
+  async function get(url, accept) {
     if (respectRobots && !(await robots.allowed(url))) throw new RobotsBlockedError(url);
     for (let attempt = 0; ; attempt += 1) {
       try {
-        return await throttled(url);
+        return await throttled(url, accept);
       } catch (err) {
         const transient = err.name === 'TimeoutError' || err.name === 'TypeError' || isRetryable(err);
         if (!transient || attempt >= retries) throw err;
@@ -43,7 +43,7 @@ export function createHttpClient({
   }
 
   return {
-    getText: async (url) => (await get(url)).text,
+    getText: async (url, { accept } = {}) => (await get(url, accept)).text,
     get,
   };
 }
