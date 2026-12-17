@@ -83,3 +83,9 @@ test('detail: si la ficha falla se conserva lo del listado', async () => {
   assert.equal(raw.title, 'Camarero/a');
   assert.equal(raw.company, '');
 });
+
+test('extractPage: `exclude` descarta títulos que no son ofertas', () => {
+  const html = '<ul><li><a href="/a">Técnico de Sistemas</a></li><li><a href="/b">Premio Trabajo Fin de Máster</a></li><li><a href="/c">Expo León</a></li></ul>';
+  const { raws } = extractPage(html, 'https://x.test/', { item: 'li', exclude: 'premio|expo' });
+  assert.deepEqual(raws.map((r) => r.title), ['Técnico de Sistemas']);
+});

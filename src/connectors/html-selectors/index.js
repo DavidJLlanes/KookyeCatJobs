@@ -12,6 +12,7 @@ const HARD_MAX_PAGES = 10; // tope de cortesía: nunca más de 10 páginas por e
  *   title     selector del título dentro del item (por defecto, el texto del propio item)
  *   link      selector del enlace dentro del item (por defecto, el título o el primer <a href>)
  *   company, location, date   selectores opcionales dentro del item (date admite <time datetime>)
+ *   exclude   expresión regular (sin distinguir mayúsculas): descarta los items cuyo título la cumpla
  *   next      selector del enlace "página siguiente" (paginación)
  *   maxPages  páginas a recorrer, por defecto 1 (máximo 10)
  *   detail    { company: "Empresa:", location: "Ubicación:" }: abre cada ficha (máx. 50) y lee esos

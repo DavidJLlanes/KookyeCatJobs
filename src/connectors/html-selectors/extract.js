@@ -18,18 +18,19 @@ function dateOf($item, selector) {
 
 /**
  * Extrae ofertas de una página HTML con selectores CSS (todos relativos a `item`, salvo `item`).
- * `sel`: { item, title?, link?, company?, location?, date? }. Sin `title`, el título es el texto del item.
+ * `sel`: { item, title?, link?, company?, location?, date?, exclude? } (`exclude`: regex que descarta títulos). Sin `title`, el título es el texto del item.
  * Devuelve { raws, nextUrl }.
  */
 export function extractPage(html, pageUrl, sel) {
   const $ = cheerio.load(html);
+  const exclude = sel.exclude ? new RegExp(sel.exclude, 'i') : null;
   const raws = [];
   $(sel.item).each((_, element) => {
     const $item = $(element);
     const $title = sel.title ? $item.find(sel.title).first() : $item;
     const title = collapseSpaces($title.text());
     const url = normalizeUrl(linkOf($item, $title, sel.link), pageUrl);
-    if (!title || !url) return;
+    if (!title || !url || exclude?.test(title)) return;
     raws.push({
       title,
       company: textOf($item, sel.company),

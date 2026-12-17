@@ -124,6 +124,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · ETT sondeadas** — `check` en el VPS. **Eurofirms**: robots.txt lo prohíbe → no se toca. **Adecco** (`/ofertas-de-trabajo/leon`): sin listado en el HTML (JavaScript). **Randstad** (`/candidatos/ofertas-empleo/p-leon/`): devuelve la plantilla genérica (enlaces a Madrid y Barcelona), sin fichas de León → descartadas. Manpower y Gi Group sin sondear. Conclusión de la tanda: las webs de empresa y ETT aportan poco en León; el volumen está en agregadores (descartados) y en organismos públicos (ya cubiertos).
 
+- **2026-12-17 · Revisión de calidad de lo publicado** — Datos del VPS (204 ofertas): ECyL 162, ULE 21, Proconsi 5, Talento León 3, Diputación 3, Junta 3, ILDEFE 3, Villaquilambre 2, FGULEM 2 (FisioEras, GRUPO APRS), Ayto. de León 1. Hallazgos: **Proconsi** solo tenía 2 ofertas reales de 5 (el resto: evento "Expo León", entrada de blog, premio de máster) → `html-selectors` admite `options.exclude` (regex sobre el título) y Proconsi usa `^(Expo|Premio|Mirando)`; las 3 antiguas caducan solas. **ECyL**: empresa "Oferta pública ECyL" (engañosa: son empresas privadas sin nombre en el dataset) → "Empresa vía ECyL" (como FGULEM). **ULE**: 21 convocatorias de 2026, títulos en mayúsculas; sin fechas no se sabe cuáles están cerradas (pendiente). Talento León: 3 ofertas reales, con la empresa dentro del título ("… – Leasba"). 95 tests.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.

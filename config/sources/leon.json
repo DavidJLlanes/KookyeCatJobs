@@ -6,7 +6,7 @@
       "type": "ecyl-opendata",
       "enabled": true,
       "priority": 5,
-      "company": "Oferta pública ECyL",
+      "company": "Empresa vía ECyL",
       "url": "https://datosabiertos.jcyl.es/web/jcyl/risp/es/empleo/ofertas-empleo/1284354353012.json",
       "options": {
         "provinces": [
@@ -107,7 +107,8 @@
       "url": "https://proconsi.com/talento/",
       "options": {
         "item": "div.wpr-grid-item-inner",
-        "title": "h3.wpr-grid-item-title"
+        "title": "h3.wpr-grid-item-title",
+        "exclude": "^(Expo|Premio|Mirando)"
       }
     },
     {
