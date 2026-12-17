@@ -1,5 +1,6 @@
 import { normalizeKey } from '../../core/normalize/key.js';
 import { offersFromSumario } from './parse-sumario.js';
+import { enrichWithPositions } from './positions.js';
 
 const API = 'https://www.boe.es/datosabiertos/api/boe/sumario/';
 const DEFAULT_DAYS = 28; // 20 días hábiles de plazo ≈ 4 semanas naturales
@@ -14,6 +15,7 @@ const dayCode = (date) => date.toISOString().slice(0, 10).replaceAll('-', '');
  * Solo lee los últimos `days` días: el plazo de solicitud cuenta desde la publicación en el BOE.
  * Opciones (`source.options`):
  *   provinces (obligatorio) p. ej. ["León"]; days (por defecto 28, máx. 40); sections (por defecto ["2B"])
+ * Después abre el texto de cada convocatoria (máx. 30) y pone los puestos en el título.
  * El BOE no publica los domingos: se saltan, y un 404 de un día se ignora.
  */
 export default {
@@ -43,6 +45,6 @@ export default {
       }
     }
     if (okDays === 0 && lastError) throw lastError;
-    return raws;
+    return enrichWithPositions(raws, http);
   },
 };

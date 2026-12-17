@@ -39,7 +39,7 @@ test('collect: salta domingos, ignora 404 y pide JSON', async () => {
   const clock = () => new Date('2026-04-22T09:00:00Z'); // miércoles
   const raws = await connector.collect({ options: { provinces: ['León'], days: 5 } }, { http, clock });
   assert.equal(raws.length, 2);
-  assert.equal(calls.length, 4); // 5 días menos el domingo 19
+  assert.equal(calls.filter(([url]) => url.includes('sumario')).length, 4); // 5 días menos el domingo 19
   assert.equal(calls[0][1], 'application/json');
 });
 
@@ -50,4 +50,30 @@ test('collect: si todos los días fallan (no 404), lanza el error', async () => 
 
 test('collect: exige options.provinces', async () => {
   await assert.rejects(connector.collect({ options: {} }, { http: {} }), /provinces/);
+});
+
+import { positionsFromHtml } from '../../src/connectors/boe-sumario/positions.js';
+
+test('positionsFromHtml: extrae puestos con cantidad, sin duplicados y sin la coletilla', () => {
+  const html = readFileSync(new URL('../fixtures/html/boe-convocatoria.html', import.meta.url), 'utf8');
+  assert.deepEqual(positionsFromHtml(html), [
+    '2× Auxiliar Administrativo',
+    '4× Oficial/a de Policía Local',
+    '1× Peón/a operario del servicio de obras',
+  ]);
+});
+
+test('collect: pone los puestos en el título y, si el texto falla, deja el genérico', async () => {
+  const ficha = readFileSync(new URL('../fixtures/html/boe-convocatoria.html', import.meta.url), 'utf8');
+  const http = {
+    getText: async (url) => {
+      if (url.includes('sumario')) return url.endsWith('20260422') ? JSON.stringify(json) : (() => { const e = new Error('404'); e.status = 404; throw e; })();
+      if (url.endsWith('BOE-A-2026-8833')) return ficha;
+      throw new Error('caído');
+    },
+  };
+  const clock = () => new Date('2026-04-22T09:00:00Z');
+  const raws = await connector.collect({ options: { provinces: ['León'], days: 1 } }, { http, clock });
+  assert.match(raws[0].title, /^2× Auxiliar Administrativo; 4× Oficial/);
+  assert.equal(raws[1].title, 'Convocatoria para proveer una plaza de Arquitecto/a');
 });
