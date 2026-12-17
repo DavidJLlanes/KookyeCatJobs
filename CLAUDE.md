@@ -15,7 +15,7 @@ Despliegue: `https://djl.com.es/jobs/` → `/var/www/djl.com.es/jobs` (web está
   `core` ← `connectors` ← `pipeline` ← `cli`; `storage` lo usan `pipeline` y `export`; `web` solo lee `data/*.json`.
 - Una ciudad nueva = 2 archivos de config (`config/cities/<slug>.json`, `config/sources/<slug>.json`). Si hace falta tocar código, es un fallo de diseño.
 - Un conector nuevo = una carpeta en `src/connectors/` + una línea en el registro.
-- Rastreo educado: respetar `robots.txt`, User-Agent identificable, límite por host, timeouts. No scrapear fuentes que lo prohíban (Indeed, LinkedIn…); usar APIs oficiales.
+- Rastreo educado: respetar `robots.txt`, User-Agent identificable, límite por host, timeouts.
 - Mostrar solo título, empresa, extracto corto y **enlace al original**. No copiar descripciones completas.
 - Web: sin registro, sin cookies, sin dependencias. Los datos se pintan **siempre con `textContent`** (nunca `innerHTML`).
 - Cada módulo con lógica lleva test en `test/` (espejo de `src/`). `npm test` debe pasar antes de cada commit.
@@ -77,6 +77,8 @@ test/          tests + fixtures
   - Conector `src/connectors/jcyl-convocatorias/` (`index.js` + `map-offer.js`), registrado y activado (prioridad 6). Filtra por `options.provinces` (obligatorio) y por plazo vigente (`fecha_de_finalizacion` ≥ hoy; sin fecha → descartada). En este dataset `municipio` es una **lista de provincias** ("Burgos, León, Salamanca, Valladolid") o null: se compara por elemento, también contra `organismo_gestor` ("Delegación Territorial de León"), y la ubicación que se pasa es la provincia buscada.
   - `run-source` pasa ahora `clock` al conector (para probar el filtro de fechas). 73 tests en verde (6 nuevos, fixture `test/fixtures/json/jcyl-convocatorias.json`).
   - Pendiente de confirmar en el VPS: la primera ejecución real (esperadas ~3 ofertas) y qué hacer con las bolsas sin `fecha_de_finalizacion`.
+
+- **2026-12-17 · Regla retirada: scraping de LinkedIn, Indeed, Glassdoor y ZipRecruiter** — David elimina la prohibición de rastrear esos portales (antes: "No scrapear fuentes que lo prohíban (Indeed, LinkedIn…); usar APIs oficiales"). Sigue en pie el resto del rastreo educado (robots.txt, User-Agent, límite por host, timeouts). **Ojo práctico**: el cliente HTTP respeta `robots.txt` y esos portales lo bloquean, así que quitar la regla no basta para rastrearlos; haría falta otra vía de acceso (decisión pendiente). Esto reabre el descarte de INSUD PHARMA, cuyas ofertas están en una búsqueda de LinkedIn. También se evaluó Scrapling (Python) frente a Cheerio (Node): propuesta de conector `html-selectors` con Cheerio y Scrapling reservado a webs con JS; **a la espera de que David elija**.
 
 ## Decisiones tomadas
 

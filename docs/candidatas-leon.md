@@ -29,7 +29,7 @@ Notas de INCIBE: la página no lista ofertas activas; enlaza a `https://www.inci
 
 ## Portales (no scrapear)
 
-- **Indeed, LinkedIn**: prohibido por la regla del proyecto.
+- **Indeed, LinkedIn, Glassdoor, ZipRecruiter**: la regla que lo prohibía se retiró el 2026-12-17; técnicamente siguen bloqueados por `robots.txt` (ver `CLAUDE.md`).
 - **InfoJobs, Adzuna, Jooble**: usar solo APIs oficiales (ver "Plan futuro" en CLAUDE.md).
 
 ## Cómo verificar

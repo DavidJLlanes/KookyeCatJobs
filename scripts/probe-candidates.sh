@@ -8,7 +8,7 @@ cd "$(dirname "$0")/.."
 if [ $# -ge 1 ]; then
   urls=$(grep -E '^https?://' "$1")
 else
-  urls=$(grep -oE 'https?://[^ |)`]+' docs/candidatas-leon.md | grep -v -E 'indeed|linkedin|infojobs|jooble|adzuna|empresa\.es' | sort -u)
+  urls=$(grep -oE 'https?://[^ |)`]+' docs/candidatas-leon.md | grep -v -E 'infojobs|jooble|adzuna|empresa\.es' | sort -u)
 fi
 
 for url in $urls; do
