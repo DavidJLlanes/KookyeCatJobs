@@ -95,6 +95,8 @@ test/          tests + fixtures
 - **2026-12-17 · Primera fuente `html-selectors`: Universidad de León** — `check` en el VPS: `/convocatorias-ptgas-pdi` (robots permitido, 20 convocatorias en `div.views-field.views-field-title`) → fuente `ule-convocatorias` activada (prioridad 3, empresa "Universidad de León", ubicación León). `/personal/pas/bolsas-de-trabajo` descartada (PDFs de resoluciones y reglamentos). Diputación: los selectores detectados eran de menús (falso positivo) → `suggest-selectors` ahora ignora clases `menu|nav|breadcrumb|pager|paginat|footer|header|sidebar|social`; su listado real sigue sin verse. 84 tests.
   - Límites conocidos de `ule-convocatorias`: la página no da fechas, así que puede incluir convocatorias ya cerradas mientras sigan listadas; solo se lee la 1.ª página (20). **Verificado en el VPS (2026-12-17)**: 20 encontradas, 20 nuevas, 0 descartadas; la web publica 188 ofertas de 4 fuentes. Falta comprobar a ojo si hay convocatorias ya cerradas entre las 20.
 
+- **2026-12-17 · Diputación aparcada y nuevas pistas** — La página `convocatorias-de-empleo-urgente-y-temporal` de la Diputación es un registro de novedades (líneas "fecha: Publicación BOP. Plazo de solicitudes del … al …"), sin enlace por oferta y con los plazos vistos ya cerrados → no se configura. Búsqueda de pistas: casi todo son agregadores; la más prometedora es **FGULEM** (agencia de colocación de la ULE y la Cámara; ofertas de empresas privadas de León; dominio `fgulem.es`). También: CEMFE (sin URL), bolsas de los ayuntamientos del alfoz (San Andrés, Villaquilambre, Valverde, Santovenia) y la Feria de Empleo de la Cámara. Pendiente: sondear `fgulem.es` desde el VPS.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -107,7 +109,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. Siguiente fuente: Ayuntamiento de León, Diputación/BOP, Universidad de León y ayuntamientos del alfoz (no están en el dataset de la Junta; hay que sondear sus webs) y las webs de empresa que David conozca. URL actual de CEMFE. Candidatas en `docs/candidatas-leon.md`.
+3. Siguiente fuente: FGULEM (sondear `fgulem.es`), ayuntamientos del alfoz, URL actual de CEMFE y las webs de empresa que David conozca. Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
