@@ -14,6 +14,8 @@ const HARD_MAX_PAGES = 10; // tope de cortesía: nunca más de 10 páginas por e
  *   company, location, date   selectores opcionales dentro del item (date admite <time datetime>)
  *   exclude   expresión regular (sin distinguir mayúsculas): descarta los items cuyo título la cumpla
  *   companyFromTitle, sentenceCase   retoques del título (ver title.js)
+ *   include    expresión regular (sin distinguir mayúsculas): solo se conservan los items cuyo texto la cumpla
+ *             (para portales nacionales: p. ej. "León")
  *   next      selector del enlace "página siguiente" (paginación)
  *   maxPages  páginas a recorrer, por defecto 1 (máximo 10)
  *   detail    { company: "Empresa:", location: "Ubicación:", deadline: "Fecha fin…" }: abre cada ficha

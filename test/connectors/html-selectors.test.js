@@ -108,3 +108,9 @@ test('companyFromTitle saca la empresa del final del título; sentenceCase arreg
     ['Peón - mozo', 'Con guion'],
   ]);
 });
+
+test('include: en un listado nacional solo se conservan los items que nombran la zona', () => {
+  const html = '<ul><li><a href="/a">Dependiente/a · León · Jornada completa</a></li><li><a href="/b">Dependiente/a · Bilbao · Jornada completa</a></li></ul>';
+  const { raws } = extractPage(html, 'https://x.test/', { item: 'li', include: 'le[oó]n' });
+  assert.deepEqual(raws.map((r) => r.url), ['https://x.test/a']);
+});
