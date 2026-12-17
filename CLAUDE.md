@@ -113,6 +113,9 @@ test/          tests + fixtures
 
 - **2026-12-17 · Directorio de 200 empresas de León (PDF de David)** — `empresas_empleo_leon.pdf` (prospección: solo 7 filas con portal de ofertas identificado, 3 "C"/"V" locales y el resto "P" = pendiente, **sin ofertas verificadas**). Filas V/C con URL real sacada de los enlaces del PDF: Syva, Proconsi, Oblanca, Renfe (`empleo.renfe.com`), DomusVi (`trabajaconnosotros.domusvi.es`), Securitas (`jobs.securitas.es`); el PDF enlaza la URL de Proconsi también para Noravan (probable error). Fuente nueva a sondear: **Talento León** (`talento.ildefe.es/ofertas-de-trabajo/`, 3 ofertas vistas por WebFetch). Las ~190 filas P no son fuentes: son nombres para buscar su portal de uno en uno. Todas añadidas a `docs/candidatas-leon.md` como "por sondear". Pendiente: `./scripts/probe-candidates.sh` en el VPS.
 
+- **2026-12-17 · Talento León y Proconsi** — `check` en el VPS: **Talento León** (`talento.ildefe.es/ofertas-de-trabajo/`, 3 ofertas: TEDRA, AQUACORP, Leasba) y **Proconsi** (`proconsi.com/talento/`, 6 ofertas, plugin WPR Grid) leen bien con `html-selectors`; ambas activadas (prioridades 3 y 2, ubicación por defecto León). **Syva**: su web solo trae noticias, pero el botón "Ofertas activas" lleva a `syva.epreselec.com` (ATS Epreselec) → por sondear. **Oblanca**: sin listado visible (¿JavaScript?). Renfe/DomusVi/Securitas sin sondear (portales nacionales).
+  - Dudas: la página de Talento León figuraba como modificada en 2023 (puede estar desactualizada: si sus 3 ofertas no cambian nunca, no caducarán); en Proconsi la empresa de cada oferta puede no ser Proconsi (un fragmento mostraba "Noravan, empresa") y no hay ubicación en el listado. **Pendiente de verificar en el VPS.**
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.

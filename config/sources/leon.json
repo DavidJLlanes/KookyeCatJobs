@@ -82,6 +82,35 @@
       "options": { "provinces": ["León"], "days": 28 }
     },
     {
+      "id": "talento-leon",
+      "name": "Talento León (ILDEFE) · Ofertas de trabajo",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 3,
+      "company": "Empresa vía Talento León",
+      "defaultLocation": "León",
+      "url": "https://talento.ildefe.es/ofertas-de-trabajo/",
+      "options": {
+        "item": "div#posts > div.col-lg-4.col-md-6.column",
+        "title": "h2",
+        "link": "a[href*=\"/oferta-trabajo/\"]"
+      }
+    },
+    {
+      "id": "proconsi",
+      "name": "Proconsi · Portal de talento",
+      "type": "html-selectors",
+      "enabled": true,
+      "priority": 2,
+      "company": "Proconsi",
+      "defaultLocation": "León",
+      "url": "https://proconsi.com/talento/",
+      "options": {
+        "item": "div.wpr-grid-item-inner",
+        "title": "h3.wpr-grid-item-title"
+      }
+    },
+    {
       "id": "ejemplo-empresa",
       "name": "Empresa de ejemplo (desactivada)",
       "type": "jsonld",
