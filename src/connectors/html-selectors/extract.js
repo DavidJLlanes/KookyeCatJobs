@@ -1,6 +1,7 @@
 import * as cheerio from 'cheerio';
 import { collapseSpaces } from '../../core/normalize/text.js';
 import { normalizeUrl } from '../../core/normalize/url.js';
+import { refineTitle } from './title.js';
 
 const textOf = ($scope, selector) => (selector ? collapseSpaces($scope.find(selector).first().text()) : '');
 
@@ -18,7 +19,7 @@ function dateOf($item, selector) {
 
 /**
  * Extrae ofertas de una página HTML con selectores CSS (todos relativos a `item`, salvo `item`).
- * `sel`: { item, title?, link?, company?, location?, date?, exclude? } (`exclude`: regex que descarta títulos). Sin `title`, el título es el texto del item.
+ * `sel`: { item, title?, link?, company?, location?, date?, exclude? } (`exclude`: regex que descarta títulos; `companyFromTitle`, `sentenceCase`: ver title.js). Sin `title`, el título es el texto del item.
  * Devuelve { raws, nextUrl }.
  */
 export function extractPage(html, pageUrl, sel) {
@@ -28,12 +29,13 @@ export function extractPage(html, pageUrl, sel) {
   $(sel.item).each((_, element) => {
     const $item = $(element);
     const $title = sel.title ? $item.find(sel.title).first() : $item;
-    const title = collapseSpaces($title.text());
+    const rawTitle = collapseSpaces($title.text());
     const url = normalizeUrl(linkOf($item, $title, sel.link), pageUrl);
-    if (!title || !url || exclude?.test(title)) return;
+    if (!rawTitle || !url || exclude?.test(rawTitle)) return;
+    const { title, company } = refineTitle(rawTitle, sel);
     raws.push({
       title,
-      company: textOf($item, sel.company),
+      company: textOf($item, sel.company) || company,
       url,
       externalId: url,
       locationText: textOf($item, sel.location),

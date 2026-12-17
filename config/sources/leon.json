@@ -55,6 +55,7 @@
       "url": "https://www.unileon.es/convocatorias-ptgas-pdi",
       "options": {
         "item": "div.views-field.views-field-title",
+        "sentenceCase": true,
         "detail": { "deadline": "Fecha fin de presentación de instancias" }
       }
     },
@@ -94,7 +95,8 @@
       "options": {
         "item": "div#posts > div.col-lg-4.col-md-6.column",
         "title": "h2",
-        "link": "a[href*=\"/oferta-trabajo/\"]"
+        "link": "a[href*=\"/oferta-trabajo/\"]",
+        "companyFromTitle": "\\s+[–—-]\\s+([^–—-]{2,40})$"
       }
     },
     {

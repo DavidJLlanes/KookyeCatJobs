@@ -97,3 +97,14 @@ test('detail.deadline: descarta ofertas con plazo vencido (etiqueta y valor en e
   assert.equal((await connector.collect(source, { http, clock: () => new Date('2026-12-17T10:00:00Z') })).length, 0);
   assert.equal((await connector.collect(source, { http, clock: () => new Date('2026-12-16T10:00:00Z') })).length, 1);
 });
+
+test('companyFromTitle saca la empresa del final del título; sentenceCase arregla las mayúsculas', () => {
+  const html = '<ul><li><a href="/a">Técnico/a de laboratorio – Leasba</a></li><li><a href="/b">AUXILIAR DE ARCHIVO</a></li><li><a href="/c">Peón - mozo - Con guion</a></li></ul>';
+  const sel = { item: 'li', companyFromTitle: '\\s+[–—-]\\s+([^–—-]{2,40})$', sentenceCase: true };
+  const { raws } = extractPage(html, 'https://x.test/', sel);
+  assert.deepEqual(raws.map((r) => [r.title, r.company]), [
+    ['Técnico/a de laboratorio', 'Leasba'],
+    ['Auxiliar de archivo', ''],
+    ['Peón - mozo', 'Con guion'],
+  ]);
+});

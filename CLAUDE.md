@@ -130,6 +130,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · ULE verificada y regla "fuente vacía" corregida** — Comprobado en el VPS (`curl` a las 21 fichas): **todas** tienen "Fecha fin" ya pasada (la más tardía, 16 Dic 2026), así que `detail.deadline` funciona y devolver 0 era correcto. El fallo era otro: la salvaguarda "0 ofertas = fuente rota → no caducar nada" dejaba publicadas las 21 vencidas. Ahora `enrichFromDetails` marca el array con `filteredOut` (nº descartadas por plazo) y `run-source` solo considera sospechosa una fuente con 0 ofertas **y** `filteredOut` vacío; si todo está vencido, el estado es `ok` y las antiguas caducan a las 3 ejecuciones. Regla general para conectores que filtran por fecha: exponer `filteredOut` (aplicado también a `jcyl-convocatorias`). 100 tests.
 
+- **2026-12-17 · Títulos más limpios (ULE y Talento León)** — `html-selectors` admite dos retoques del título (`src/connectors/html-selectors/title.js`): `sentenceCase` (un título TODO EN MAYÚSCULAS pasa a frase; conserva siglas como PDI/PTGAS, números romanos y códigos con cifras; nuevo `core/normalize/sentence-case.js`) y `companyFromTitle` (regex con un grupo: ese grupo es la empresa y se quita del título; la empresa de `options.company` manda si existe). ULE usa `sentenceCase`; Talento León usa `companyFromTitle` para "… – Leasba". Límite: con varios guiones coge el último tramo como empresa. 103 tests. **Sin verificar en el VPS**: al cambiar el título cambia la huella, pero la oferta se actualiza por enlace, no se duplica.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
