@@ -15,7 +15,7 @@ export function createContext({ citySlug = 'leon' } = {}) {
     citySlug,
     city: () => loadCity(citySlug),
     sources: () => loadSources(citySlug),
-    http: () => createHttpClient({ userAgent: app.userAgent, ...app.http }),
+    http: (overrides = {}) => createHttpClient({ userAgent: app.userAgent, ...app.http, ...overrides }),
     storage: () => openStorage(fromRoot(process.env.JOBS_DB_PATH ?? app.dbPath)),
     areaMatcher: () => createAreaMatcher(loadCity(citySlug)),
     paths: { web: fromRoot('web'), dist: fromRoot(process.env.JOBS_DIST_DIR ?? app.distDir) },
