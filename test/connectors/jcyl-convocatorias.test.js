@@ -44,3 +44,9 @@ test('collect: exige options.provinces y una lista en el JSON', async () => {
   await assert.rejects(connector.collect({ ...source, options: {} }, { http, clock }), /options\.provinces/);
   await assert.rejects(connector.collect(source, { http: { getText: async () => '{}' }, clock }), /no es una lista/);
 });
+
+test('collect: con todo cerrado devuelve 0 pero marca filteredOut (no es una fuente rota)', async () => {
+  const raws = await connector.collect(source, { http, clock: () => new Date('2030-01-01T00:00:00Z') });
+  assert.equal(raws.length, 0);
+  assert.ok(raws.filteredOut > 0);
+});

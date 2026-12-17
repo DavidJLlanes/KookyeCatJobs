@@ -30,11 +30,14 @@ export default {
     if (!Array.isArray(data)) throw new Error('El JSON de convocatorias no es una lista');
 
     const raws = [];
+    let closed = 0;
     for (const entry of data) {
-      if (!(entry.fecha_de_finalizacion >= today)) continue;
+      if (!(entry.fecha_de_finalizacion >= today)) { closed += 1; continue; }
       const province = matchProvince(entry, wanted);
       if (province) raws.push(mapOffer(entry, province));
     }
+    // El dataset arrastra histórico: si hay cerradas, que no quede ninguna abierta es normal, no una rotura.
+    raws.filteredOut = closed;
     return raws;
   },
 };
