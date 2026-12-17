@@ -57,6 +57,7 @@ Si `status` marca `empty`, la web ha cambiado o dejó de tener ofertas: la fuent
 |---|---|---|
 | `jsonld` | Webs con datos estructurados `JobPosting` | `pages`, `followLinks`, `maxDetailPages` |
 | `ecyl-opendata` | Ofertas del ECyL (datos abiertos de la Junta de Castilla y León) | `provinces` |
+| `rss` | Ofertas en un feed RSS 2.0 (`/feed/`, `/empleo/feed/`) | `include`, `exclude`, `maxItems` |
 | `wordpress` | Ofertas publicadas como entradas de WordPress (API REST: `/wp-json/wp/v2/posts`) | `categories`, `titleStrip`, `perPage` |
 | `jcyl-convocatorias` | Convocatorias y bolsas de empleo público de la Junta (datos abiertos JSON) | `provinces` (obligatorio) |
 | `boe-sumario` | Convocatorias de entidades locales publicadas en el BOE (API abierta, sin clave) | `provinces` (obligatorio), `days` (28, máx. 40), `sections` (`["2B"]`) |

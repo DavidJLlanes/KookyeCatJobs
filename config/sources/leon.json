@@ -206,17 +206,14 @@
     {
       "id": "xeridia",
       "name": "Xeridia · Empleo",
-      "type": "jsonld",
+      "type": "rss",
       "enabled": true,
       "priority": 2,
       "company": "Xeridia",
       "defaultLocation": "León",
-      "url": "https://www.xeridia.com/empleo/",
+      "url": "https://www.xeridia.com/empleo/feed/",
       "options": {
-        "followLinks": {
-          "pattern": "/empleo/empleo-[a-z0-9-]+"
-        },
-        "maxDetailPages": 20
+        "exclude": "^Empleo y Ofertas"
       }
     },
     {
