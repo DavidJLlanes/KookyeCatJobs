@@ -145,6 +145,8 @@ test/          tests + fixtures
 
 - **2026-12-17 · Contacto de `web/bot.html`** — El contacto pasa de davidjimenezllanes.es a davidjllanes.es.
 
+- **2026-12-17 · Tragsa descartada** — Su tabla de ofertas temporales (125 filas, provincia entre paréntesis al final del título) no tiene León entre las provincias con 2 o más ofertas (Madrid 28, Santiago 5, Asturias 5, Sevilla 4, Huelva 4…; Zamora 2) → como mucho 1 oferta de León; no compensa. Reabrir si algún día salen varias.
+
 ## Decisiones tomadas
 
 - Almacén SQLite (fuera del webroot, `var/jobs.db`); la web solo ve JSON generado.
@@ -157,7 +159,7 @@ test/          tests + fixtures
 
 1. Desplegar la fase 0 en el VPS (`docs/DEPLOY.md`) y ver la web vacía en `djl.com.es/jobs/`.
 2. En el VPS: `git pull && npm ci --omit=dev && npm run run && npm run build && npm run status` (hay dependencia nueva: `cheerio`); revisar que `jcyl-convocatorias` traiga ~3 ofertas de León.
-3. `discover` ya ejecutado (200 empresas): quedan por valorar Tragsa (tabla de 125 filas, filtrar provincia León), IMAN Temporing y Samsic (ETT nacionales con `include`), Tecnosylva (BambooHR), Plain Concepts (Workable), Prosegur/Vitaldent (InfoJobs, descartado por política), y los 33 SIN-WEB / 47 SIN-ENLACE (¿cliente bloqueado o sin página de empleo?). Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); decidir si montar Scrapling (DomusVi, Oblanca, Adecco: JavaScript); revisar la calidad de los datos publicados; URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
+3. `discover` ya ejecutado (200 empresas): quedan por valorar IMAN Temporing y Samsic (ETT nacionales con `include`), Tecnosylva (BambooHR), Plain Concepts (Workable), Prosegur/Vitaldent (InfoJobs, descartado por política), y los 33 SIN-WEB / 47 SIN-ENLACE (¿cliente bloqueado o sin página de empleo?). Siguiente fuente: enviar el correo a Syva (autorización del bot / feed); decidir si montar Scrapling (DomusVi, Oblanca, Adecco: JavaScript); revisar la calidad de los datos publicados; URL actual de CEMFE; revisar en la web Proconsi (empresa/ciudad), Talento León (¿obsoletas?) y ULE (¿cerradas?). Ayuntamiento de León y Diputación: sin listado útil por ahora. Candidatas en `docs/candidatas-leon.md`.
 4. Revisar la lista de municipios/anillos de `config/cities/leon.json`.
 
 ## Plan futuro (ideas, sin orden)
